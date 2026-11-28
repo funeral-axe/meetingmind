@@ -1,0 +1,4 @@
+# Synthetic dataset
+All 12 meetings are fictional, created for the TechOrda RAG exercise. Names, dates, budgets and projects are invented. Each JSON file has a stable meeting ID, title, ISO date, project, department, annotated participants (name and role), and speaker-tagged text segments. Original files are retained separately from embeddings. Atlas and Orion include conflicting older/newer deadlines, tasks, pending vs completed work, decisions vs proposals, and deliberately missing information. Do not treat these records as real company information.
+
+To add a meeting, copy the JSON structure, use a new ID, and run `python -m meetingmind.ingest path/to/meeting.json`. Reusing an ID replaces its chunks atomically. The dataset is not intended to represent every corporate workflow. Real transcripts require permission, speaker verification, and safe handling.

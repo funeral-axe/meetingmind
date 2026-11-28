@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: meetingmind
+      POSTGRES_USER: meetingmind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-meetingmind_local_dev}
+    ports:
+      - '127.0.0.1:5438:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U meetingmind -d meetingmind']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  pgdata:

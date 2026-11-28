@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MeetingMind — Enterprise AI Intelligence</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><div class="app">
+<aside><div class="logo"><div class="mk"><i data-i="spark"></i></div>MeetingMind</div>
+<nav id="nav">
+<button data-page="overview"><i data-i="grid"></i>Overview</button>
+<button class="on" data-page="assistant"><i data-i="chat"></i>AI Assistant</button>
+<button data-page="meetings"><i data-i="cal"></i>Meetings<span class="n" id="nav-count">—</span></button>
+<button data-page="tasks"><i data-i="check"></i>Tasks &amp; Decisions</button>
+<button data-page="people"><i data-i="users"></i>People &amp; Roles</button>
+<button data-page="knowledge"><i data-i="db"></i>Knowledge Base</button>
+<button data-page="settings"><i data-i="set"></i>System Settings</button></nav>
+<div class="lbl">Projects</div><nav id="projects"></nav>
+<div class="sys"><div><i data-i="lock"></i>Local processing</div><div><span class="dot" id="model-dot"></span>Model<b id="model-label">Qwen3</b></div><div><span class="dot" id="db-dot"></span>Vector DB<b>pgvector</b></div></div>
+<div class="prof"><div class="av">MM</div><div><b>Local workspace</b><small>Single-user demo</small></div></div></aside>
+<header><h1 id="page-title">AI Assistant</h1><form class="search" id="global-search"><i data-i="search"></i><input id="global-q" placeholder="Search meetings, decisions, people…" aria-label="Search meetings"><kbd>Ctrl K</kbd></form><div class="pill off" id="health-pill"><span class="dot"></span><span id="health-label">Checking services…</span></div><div class="av">MM</div></header>
+<main><div id="error" class="notice" hidden role="alert"></div>
+<div class="hd" id="heading"><h2>Your organization’s collective intelligence</h2><p>Ask anything about decisions, owners and deadlines across every indexed meeting.</p></div>
+<div class="stats" id="stats">
+<div class="st"><div class="t"><i data-i="cal"></i>Indexed meetings</div><div class="v" id="meeting-count">—</div><div class="d">Live PostgreSQL count</div></div>
+<div class="st"><div class="t"><i data-i="check"></i>Active tasks</div><div class="v na">—</div><div class="d">Not tracked separately</div></div>
+<div class="st"><div class="t"><i data-i="gavel"></i>Recorded decisions</div><div class="v na">—</div><div class="d">Search meeting evidence</div></div>
+<div class="st"><div class="t"><i data-i="db"></i>Knowledge fragments</div><div class="v" id="chunk-count">—</div><div class="d">1024-dimensional vectors</div></div></div>
+<section class="chat" id="chat"><div class="ch"><i data-i="chat"></i><b>Meeting intelligence</b><select id="project" aria-label="Project"><option value="">All projects</option></select><select id="department" aria-label="Department"><option value="">All departments</option></select><label class="tag"><input type="checkbox" id="latest"> Latest date only</label><span class="tag">Cited answers</span></div>
+<div class="msgs" id="messages" aria-live="polite"><div class="a"><div class="mk"><i data-i="spark"></i></div><div class="body"><p>Ask a question about the indexed meetings. I will retrieve relevant excerpts and use local Qwen to generate an answer.</p><p class="subtext">You can ask in Russian or English. Every question is searched independently.</p></div></div></div>
+<div class="sug" id="suggestions"><button>Кто отвечает за проверку безопасности Atlas?</button><button>Как менялись сроки запуска Atlas?</button><button>Какой утверждённый бюджет Orion?</button><button>Какие вопросы по запуску Orion ещё не решены?</button></div>
+<form class="inp" id="ask-form"><button type="button" class="ib" id="attach" title="Index meeting JSON" aria-label="Upload meeting"><i data-i="clip"></i></button><input id="question" maxlength="2000" required placeholder="Ask about decisions, owners, deadlines or risks…" aria-label="Question"><button class="snd" id="send" title="Send question" aria-label="Send question"><i data-i="send"></i></button></form></section>
+<section id="page" class="pane" hidden></section><input id="upload-file" type="file" accept=".json,application/json" hidden>
+</main><aside class="r" id="right"><div class="rh"><i data-i="file"></i>Retrieved sources<span id="source-count">0</span></div><div id="sources"><div class="empty">Retrieved excerpts will appear here after your first question.</div></div><div class="rh"><i data-i="clock"></i>Related tasks &amp; deadlines</div><div class="rt"><div class="empty">Ask about a deadline or open task to explore meeting evidence. A structured task register is not implemented.</div></div></aside>
+</div><script src="{{ url_for('static',filename='icons.js') }}"></script><script src="{{ url_for('static',filename='app.js') }}"></script></body></html>

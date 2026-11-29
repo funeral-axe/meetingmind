@@ -139,3 +139,10 @@ This MVP accepts annotated text, not live audio. Whisper-based transcription, sp
 **Not yet recorded. Replace this line with the shared/public link to your 2–3 minute demonstration after live testing.**
 
 Suggested demonstration: briefly show this README and JSON files; show DB counts and vector dimensions; run the UI; show sources appearing before the final answer, switch RAG OFF for the same company-specific question; ask the updated Atlas deadline question and show cited excerpts; ask about missing data; explain the local architecture and limits. Do not claim live results before running them.
+
+
+## Video Demonstration
+
+The video demonstrates the MeetingMind application, its architecture, local vector database, embedding model, LLM integration, RAG pipeline, and user interface.
+
+[Watch the MeetingMind RAG Demo on Google Drive](https://drive.google.com/drive/folders/1fvk7RbZH_g1TMdOe_MutQS5Dy5ayKUyj?usp=sharing)

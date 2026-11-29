@@ -17,10 +17,10 @@ SOURCE = {'id':'M12-001','meeting_date': date(2026,11,27), 'title':'Послед
 class DatasetTests(unittest.TestCase):
     def test_all_sources(self):
         meetings = [load_meeting(p) for p in sorted((ROOT/'data').glob('*.json'))]
-        self.assertEqual(len(meetings),12)
+        self.assertEqual(len(meetings),36)
         ids = [c['id'] for m in meetings for c in m['chunks']]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertGreaterEqual(len(ids), 30)
+        self.assertEqual(len(ids), 132)
         self.assertIn('руководитель проекта', embedding_text(meetings[0], meetings[0]['chunks'][0]))
     def test_split(self):
         text = 'one two three four five'

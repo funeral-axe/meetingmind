@@ -1,4 +1,4 @@
-# MeetingMind — Local RAG-based Meeting Intelligence Assistant
+# MeetingMind V1.1 — Local RAG-based Meeting Intelligence Assistant
 
 ## Project idea
 MeetingMind helps a manager ask questions about meeting decisions, assigned tasks, responsibilities, deadlines and status changes without rereading every transcript. It is a local, single-user educational prototype for the EPAM/TechOrda Module 3 RAG assignment. The input is an annotated JSON meeting transcript; the output is an answer from Qwen with references to retrieved excerpts. All included company data is fictional.
@@ -19,7 +19,7 @@ flowchart LR
     H --> I[Answer + source excerpts]
 ```
 
-Python separates configuration, dataset parsing, embeddings/chat API access, database access, ingestion, retrieval, and interface. The same embedding model encodes both the text chunks and user question. The database stores original text alongside a 1024-dimensional vector and metadata. PostgreSQL performs exact cosine-distance search with optional project, department and latest-date filters. Qwen receives the original question and selected excerpts in one request; it does not connect to the database, execute SQL, or control tools. The Flask interface uses a local HTML/CSS/JavaScript frontend and JSON REST endpoints. It shows retrieved excerpts and similarity scores and flags missing or invalid source citations. Similarity is not a probability of correctness.
+Python separates configuration, dataset parsing, embeddings/chat API access, database access, ingestion, retrieval, and interface. The same embedding model encodes both the text chunks and user question. The database stores original text alongside a 1024-dimensional vector and metadata. PostgreSQL performs exact cosine-distance search with optional project, department and latest-date filters. Qwen receives the original question and selected excerpts in one request; it does not connect to the database, execute SQL, or control tools. The Flask interface uses a local HTML/CSS/JavaScript frontend, JSON REST endpoints and a streaming endpoint. It shows retrieved excerpts and similarity scores and flags missing or invalid source citations. Similarity is not a probability of correctness.
 
 ### Data model
 - `meetings`: stable ID, title, meeting date, project, department, source filename, and participant names/roles as JSONB.
@@ -27,12 +27,12 @@ Python separates configuration, dataset parsing, embeddings/chat API access, dat
 - B-tree indexes support date/project/department filters; exact vector search is appropriate for the small dataset. A future large deployment could add an HNSW index.
 
 ### Dataset concept
-`data/` contains 12 annotated fictional meeting records for two projects (Atlas and Orion), covering November 2026. The corpus includes owners, roles, budgets, deadlines, status updates, conflicting older/newer decisions, proposals not accepted, and facts intentionally absent. Speaker segments are preserved and long text is split into bounded chunks. See `data/README.md` for the data format and how to add a new meeting. No internal EPAM or real employer data is included.
+`data/` contains 36 annotated fictional meeting records (132 chunks) for three projects (Atlas, Orion and Nimbus), covering October–November 2026. The corpus includes owners, roles, budgets, deadlines, status updates, conflicting older/newer decisions, proposals not accepted, and facts intentionally absent. Speaker segments are preserved and long text is split into bounded chunks. See `data/README.md` for the data format and how to add a new meeting. No internal EPAM or real employer data is included.
 
 ## Requirements
 - Windows 10/11 with Docker Desktop (WSL2 backend) or Linux/macOS with Docker and Compose.
 - Python 3.11 or 3.12 recommended.
-- Recent Ollama installed and running locally, with the BGE-M3 embedding model and Qwen3 chat model. Default model is `qwen3:4b`; actual performance depends on CPU/GPU/RAM. Several GB of free disk space are required; use a smaller compatible chat model if necessary.
+- Recent Ollama installed and running locally, with the BGE-M3 embedding model and Qwen3 chat model. Default model is `qwen3:4b-instruct-2507-q4_K_M`; actual performance depends on CPU/GPU/RAM. Several GB of free disk space are required; use a smaller compatible chat model if necessary.
 - First-time installation and model downloads need internet access; inference and database search use local services by default.
 
 ## Quick start (Windows PowerShell)
@@ -40,16 +40,16 @@ Run these commands from the MeetingMind project directory (the folder containing
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-py -3.12 -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 docker compose up -d --wait
 ollama pull bge-m3
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 .\.venv\Scripts\python.exe -m meetingmind.ingest
 .\.venv\Scripts\python.exe app.py
 ```
 
-If Python 3.12 is not installed, use `python -m venv .venv` with a supported installed Python. If Ollama is not running, launch it from the Start menu or run `ollama serve` in a separate terminal. If `docker compose up -d --wait` is unavailable, use `docker compose up -d` and check `docker compose ps` until healthy. Open http://127.0.0.1:5000 in the browser.
+If Python 3.11 is not installed, use `python -m venv .venv` with a supported installed Python. If Ollama is not running, launch it from the Start menu or run `ollama serve` in a separate terminal. If `docker compose up -d --wait` is unavailable, use `docker compose up -d` and check `docker compose ps` until healthy. Open http://127.0.0.1:5000 in the browser.
 
 Linux/macOS: replace the first commands with `cp .env.example .env`, `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`; use `.venv/bin/python` for all Python commands.
 
@@ -88,13 +88,23 @@ Select the relevant project in the UI. For a question about the last meeting, en
 .\.venv\Scripts\python.exe -m meetingmind.cli "Какие задачи обсуждались?" --project Atlas --latest
 ```
 
+## V1.1 updates
+- The chat uses real Ollama token streaming, forwarded by Flask as server-sent events (`POST /api/ask/stream`). The original JSON endpoint (`POST /api/ask`) and CLI remain compatible. The `sources` event is emitted after embedding + search, before LLM generation. Retrieval and generation wall times are displayed separately. Initial model loading, output filtering and streaming overhead can affect these timings.
+- Stop sends a cooperative cancel request (`POST /api/ask/stop`) and aborts the browser fetch. The server closes its upstream response at the next cancellation check; a blocking embedding request, model loading, or HTTP read cannot always be interrupted immediately. Partial answers are marked unvalidated.
+- Qwen3 receives `think: false` and `/no_think`. The separate thinking field is ignored and common leaked reasoning preambles / split `<think>` tags are filtered. Untagged arbitrary reasoning cannot be detected perfectly; this must be checked on the installed Ollama version. A generation ending at its token limit or without a final answer is flagged incomplete, not silently treated as success.
+- RU/EN controls the UI (default Russian; choice stored in the browser), while responses follow the question language and meeting text remains original. RAG OFF truly bypasses embeddings and SQL retrieval, with a separate no-corpus prompt and no citations. RAG OFF is for demonstration; it does not prove quality by itself.
+- The expanded corpus and bilingual question bank (`evaluation/questions.json`) provide baseline evidence for later experiments. See `evaluation/README.md` for the optional live evaluator. No measured quality numbers are claimed before a live run.
+
 ## Flask interface
 The supplied visual reference is adapted into a three-column dashboard. The meeting and fragment counters, participant directory, project filters, retrieved sources and health checks use live data. Active task and decision counts are deliberately not fabricated: Tasks & Decisions provides evidence-based questions, not a structured task tracker. The assistant answers each question independently; chat history is visible only in the current page and is not sent back to the model. Click a citation to inspect the matching retrieved excerpt. Upload annotated JSON (up to 1 MB, 100 chunks per meeting) via Meetings or the chat attachment; duplicate IDs are refused. Uploaded data is stored in PostgreSQL, not automatically committed as a source file. No authentication, audio transcription, persistent chat history or production deployment is implemented. The Flask development server binds only to localhost. No external fonts or scripts are required.
 
 ### Updating an existing installation
-Preserve `.env`, `.venv` and the Docker volume. Extract the update into the same project directory, install requirements, and start `python app.py`. Existing vectors remain valid; there is no database migration. Default port 5438 matches the tested local setup. Do not run `docker compose down -v`.
+Preserve `.env`, `.venv` and the Docker volume. Extract the update into the same project directory, install requirements, and start `python app.py`. Existing vectors remain valid; there is no database migration. For V1.1, run `python -m meetingmind.ingest` once after updating to index all 36 meetings (existing source IDs are replaced idempotently; unrelated uploaded meetings are retained). The supplied default models are unchanged. Default port 5438 matches the tested local setup. Do not run `docker compose down -v`.
 
 ## Testing and acceptance
+
+V1.1 expected inventory on a fresh demo database: 36 meetings, 132 vectors, 1024 dimensions. If other meetings were previously uploaded, counts can be higher.
+
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -128,4 +138,4 @@ This MVP accepts annotated text, not live audio. Whisper-based transcription, sp
 ## Demo video (required before submission)
 **Not yet recorded. Replace this line with the shared/public link to your 2–3 minute demonstration after live testing.**
 
-Suggested demonstration: briefly show this README and JSON files; show DB counts and vector dimensions; run the UI; ask the updated Atlas deadline question and show cited excerpts; ask about missing data; explain the local architecture and limits. Do not claim live results before running them.
+Suggested demonstration: briefly show this README and JSON files; show DB counts and vector dimensions; run the UI; show sources appearing before the final answer, switch RAG OFF for the same company-specific question; ask the updated Atlas deadline question and show cited excerpts; ask about missing data; explain the local architecture and limits. Do not claim live results before running them.

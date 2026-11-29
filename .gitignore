@@ -11,9 +11,9 @@ private_data/
 *.wav
 *.mp4
 
-.env
-.venv/
-__pycache__/
-*.pyc
-models/
-*.gguf
+# Local evaluation output
+evaluation/*.local.json
+MeetingMind*_Update.zip
+MeetingMind_V1.1*.zip
+
+*.zip

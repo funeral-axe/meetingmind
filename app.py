@@ -3,14 +3,17 @@ from datetime import date
 import json
 from pathlib import Path
 import time
+import re
+from threading import Event, Lock
 from urllib.request import urlopen
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, Response, stream_with_context
 from meetingmind.config import Settings
 from meetingmind.db import connect, save_meeting
 from meetingmind.dataset import parse_meeting, embedding_text
 from meetingmind.models import OllamaClient
-from meetingmind.rag import ask
+from meetingmind.rag import ask, stream_answer
+from meetingmind.models import GenerationError
 
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=1024 * 1024, TRUSTED_HOSTS=['127.0.0.1', 'localhost', '[::1]'])
@@ -93,30 +96,112 @@ def meeting(meeting_id):
         return failure(exc)
 
 
-@app.post('/api/ask')
-def answer():
-    body = request.get_json(silent=True)
+def parse_question(body):
     if not isinstance(body, dict):
-        return jsonify(error='Expected JSON object.'), 400
+        raise ValueError('Expected JSON object.')
     q = body.get('question')
     if not isinstance(q, str) or not 1 <= len(q.strip()) <= 2000:
-        return jsonify(error='Question must contain 1–2000 characters.'), 400
+        raise ValueError('Question must contain 1–2000 characters.')
     filters = {}
     for name in ('project', 'department'):
         value = body.get(name)
-        if value is not None and (not isinstance(value,str) or len(value)>200):
-            return jsonify(error='Invalid filter.'), 400
+        if value is not None and (not isinstance(value, str) or len(value) > 200):
+            raise ValueError('Invalid filter.')
         filters[name] = value or None
-    latest = body.get('latest', False)
-    if not isinstance(latest, bool):
-        return jsonify(error='Invalid latest filter.'), 400
+    for name, default in [('latest', False), ('rag', True)]:
+        value = body.get(name, default)
+        if not isinstance(value, bool):
+            raise ValueError('Invalid boolean option.')
+        filters[name] = value
+    return q, filters
+
+
+@app.post('/api/ask')
+def answer():
+    try:
+        q, filters = parse_question(request.get_json(silent=True))
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
     start = time.monotonic()
     try:
-        text, rows, warnings = ask(Settings.load(), q, latest=latest, **filters)
+        text, rows, warnings = ask(Settings.load(), q, **filters)
         sources = [{**r, 'meeting_date': str(r['meeting_date']), 'similarity': float(r['similarity'])} for r in rows]
         return jsonify(answer=text, sources=sources, warnings=warnings, elapsed=round(time.monotonic()-start,1))
     except Exception as exc:
         return failure(exc)
+
+
+active = {}
+active_lock = Lock()
+
+
+def event_line(data):
+    return 'data: ' + json.dumps(data, ensure_ascii=False) + '\n\n'
+
+
+@app.post('/api/ask/stream')
+def answer_stream():
+    body = request.get_json(silent=True)
+    try:
+        q, filters = parse_question(body)
+        token = body.get('request_id')
+        if not isinstance(token, str) or not re.fullmatch(r'[a-f0-9-]{36}', token):
+            raise ValueError('Invalid request ID.')
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    cancel = Event()
+    with active_lock:
+        if token in active:
+            return jsonify(error='Request already active.'), 409
+        active[token] = cancel
+
+    def release():
+        cancel.set()
+        with active_lock:
+            if active.get(token) is cancel:
+                active.pop(token, None)
+
+    @stream_with_context
+    def generate():
+        iterator = None
+        try:
+            yield event_line({'type':'start'})
+            if cancel.is_set():
+                yield event_line({'type':'stopped'})
+                return
+            iterator = stream_answer(Settings.load(), q, cancelled=cancel.is_set, **filters)
+            for event in iterator:
+                if cancel.is_set():
+                    break
+                yield event_line(event)
+            if cancel.is_set():
+                yield event_line({'type':'stopped'})
+        except GenerationError as exc:
+            yield event_line({'type':'error', 'error':str(exc)})
+        except Exception:
+            app.logger.exception('Streaming generation failed')
+            yield event_line({'type':'error', 'error':'Operation failed. Check PostgreSQL and Ollama.'})
+        finally:
+            if iterator is not None:
+                iterator.close()
+            release()
+
+    response = Response(generate(), mimetype='text/event-stream', headers={'Cache-Control':'no-cache, no-transform', 'X-Accel-Buffering':'no'})
+    response.call_on_close(release)
+    return response
+
+
+@app.post('/api/ask/stop')
+def stop():
+    body = request.get_json(silent=True)
+    token = body.get('request_id') if isinstance(body, dict) else None
+    if not isinstance(token, str):
+        return jsonify(error='Invalid request ID.'), 400
+    with active_lock:
+        cancel = active.get(token)
+        if cancel is not None:
+            cancel.set()
+    return jsonify(stopping=cancel is not None)
 
 
 @app.post('/api/upload')

@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from .config import ROOT, Settings
 from .models import OllamaClient
-from .db import search
+from .retrieval import retrieve, strategy
 from .rag import stream_answer
 
 
@@ -23,10 +23,12 @@ def main():
     records=[]
     for case in cases:
         q=case['question_'+a.language]; scope=case['project'] if a.project_filter else None
-        start=time.monotonic(); rows=search(settings,client.embed([q])[0],project=scope)
+        start=time.monotonic(); rows=retrieve(settings,client,q,project=scope)
         retrieved=[r['id'] for r in rows]; gold=set(case['evidence']); hits=len(gold.intersection(retrieved))
         record={**case,'question':q,'retrieved':retrieved,'search_seconds':round(time.monotonic()-start,3),
-                'hit_at_k':bool(hits) if gold else None,'precision_at_k':hits/len(retrieved) if gold and retrieved else (0.0 if gold else None),
+                'hit_at_k':bool(hits) if gold else None,'precision_at_k':hits/settings.top_k if gold else None,
+                'selected_precision':hits/len(retrieved) if gold and retrieved else (0.0 if gold else None),
+                'context_count':len(retrieved),
                 'recall_at_k':hits/len(gold) if gold else None}
         if a.answers or a.compare:
             for mode in ([True,False] if a.compare else [True]):
@@ -41,8 +43,8 @@ def main():
                     record[label]={'answer':''.join(answer),'sources':sources,'complete':False,'error':str(exc),'human_correctness':None}
         records.append(record); print(case['id'], 'hits', hits, '/', len(gold), 'search', record['search_seconds'], 's', flush=True)
     eligible=[r for r in records if r['hit_at_k'] is not None]
-    summary={k:sum(r[k] for r in eligible)/len(eligible) if eligible else None for k in ['hit_at_k','precision_at_k','recall_at_k']}
-    output={'configuration':{'model':settings.chat_model,'embedding':settings.embed_model,'top_k':settings.top_k,'language':a.language,'project_filter':a.project_filter},'summary':summary,'cases':records}
+    summary={k:sum(r[k] for r in eligible)/len(eligible) if eligible else None for k in ['hit_at_k','precision_at_k','recall_at_k','selected_precision']}
+    output={'configuration':{'model':settings.chat_model,'embedding':settings.embed_model,'top_k':settings.top_k,'language':a.language,'project_filter':a.project_filter,'strategy':strategy()},'summary':summary,'cases':records}
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(summary,indent=2))
 
 if __name__=='__main__': main()

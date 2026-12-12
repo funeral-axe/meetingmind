@@ -17,8 +17,9 @@ from .config import ROOT, Settings
 from .dataset import load_meeting
 from .db import connect, inventory
 from .models import OllamaClient
+from .retrieval import strategy
 
-METRICS = ('recall_at_k', 'precision_at_k', 'hit_at_k')
+METRICS = ('recall_at_k', 'precision_at_k', 'hit_at_k', 'selected_precision')
 
 
 def git(*args):
@@ -75,7 +76,7 @@ def main():
         'git_status': git('status', '--short'), 'python': sys.version,
         'platform': platform.platform(), 'embedding': settings.embed_model,
         'chat_model': settings.chat_model, 'model_digests': model_tags,
-        'top_k': settings.top_k, 'project_filter': a.project_filter,
+        'top_k': settings.top_k, 'project_filter': a.project_filter, 'strategy': strategy(),
         'questions_sha256': sha256(questions),
         'corpus_sha256': {p.name: sha256(p) for p in paths},
         'source_sha256': {str(p.relative_to(ROOT)): sha256(p) for p in sorted((ROOT/'meetingmind').glob('*.py'))},
@@ -96,16 +97,16 @@ def main():
             result = json.loads(target.read_text(encoding='utf-8'))
             if len(result['cases']) != 30 or sum(r['hit_at_k'] is not None for r in result['cases']) != 27:
                 raise RuntimeError('Incomplete evaluation; do not report partial run as complete.')
-            if not all(len(r['retrieved']) == 6 for r in result['cases'] if r['hit_at_k'] is not None):
+            if not all(0 <= len(r['retrieved']) <= 6 and (strategy() != 'basic' or len(r['retrieved']) == 6) for r in result['cases'] if r['hit_at_k'] is not None):
                 raise RuntimeError('Some answerable queries returned fewer than six excerpts; investigate before comparison.')
             runs.append({'language': language, 'repeat': repeat, 'file': target.name, **result['summary'],
-                         'latencies': [r['search_seconds'] for r in result['cases']]})
+                         'latencies': [r['search_seconds'] for r in result['cases']], 'counts': [r['context_count'] for r in result['cases']]})
     summary = {}
     lines = [f'# {a.label} — retrieval measurements', '', f"Commit: `{metadata['commit']}`",
              f"Corpus: {counts['meetings']} meetings, {counts['chunks']} chunks; K=6; project filter: {a.project_filter}.",
-             f"Embedding: `{settings.embed_model}`. Repeats: {a.repeats} per language.", '',
-             '| Condition | Recall@6 | Precision@6 | Hit@6 | Median search (s) | p95 search (s) |',
-             '|---|---:|---:|---:|---:|---:|']
+             f"Embedding: `{settings.embed_model}`. Strategy: {strategy()}. Repeats: {a.repeats} per language.", '',
+             '| Condition | Recall | Fixed Precision@6 | Hit | Selected precision | Mean chunks | Median search (s) | p95 search (s) |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|']
     for language in ('ru', 'en', 'pooled'):
         subset = [r for r in runs if language == 'pooled' or r['language'] == language]
         stats = {m: statistics.mean(r[m] for r in subset) for m in METRICS}
@@ -115,8 +116,9 @@ def main():
         timings = [t for r in subset for t in r['latencies']]
         stats['median_seconds'] = statistics.median(timings)
         stats['p95_seconds'] = percentile(timings, .95)
+        stats['mean_chunks'] = statistics.mean(c for r in subset for c in r['counts'])
         summary[language] = stats
-        lines.append(f"| {language} | {stats['recall_at_k']:.4f} | {stats['precision_at_k']:.4f} | {stats['hit_at_k']:.4f} | {stats['median_seconds']:.3f} | {stats['p95_seconds']:.3f} |")
+        lines.append(f"| {language} | {stats['recall_at_k']:.4f} | {stats['precision_at_k']:.4f} | {stats['hit_at_k']:.4f} | {stats['selected_precision']:.4f} | {stats['mean_chunks']:.2f} | {stats['median_seconds']:.3f} | {stats['p95_seconds']:.3f} |")
     lines.extend(['', 'Pooled per-repeat metric ranges:', ''])
     for metric, (low, high) in summary['pooled']['run_ranges'].items():
         lines.append(f'- {metric}: {low:.4f} to {high:.4f}')

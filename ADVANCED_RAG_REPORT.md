@@ -83,3 +83,84 @@ Diagnostics: [`DIAGNOSTICS.md`](evaluation/advanced/E0-20261212T071319374443Z/DI
 **E1: adaptive score-gap context selection.** Preserve the original dense retrieval and retrieve up to six results as before. Retain the first four (or all if fewer); include each subsequent candidate only if its cosine similarity is within 0.01 of the fourth-ranked candidate. The cutoff is anchored at rank four, not chained. The heuristic is independent of gold evidence, query IDs and reference answers. The margin is an exploratory initial choice, not calibrated or optimized. This is a lightweight first enhancement without an extra inference model. It reduces context size for clear score gaps while retaining additional candidates around near-ties. It cannot recover evidence outside the original six; if the guardrails fail, a wider candidate pool and multilingual reranker are candidates for E2.
 
 Use `RAG_STRATEGY=basic` (default) or `adaptive`; both the application and benchmark call the shared retrieval path. Keep original fixed-denominator precision (hits/6) and separately measure selected precision (hits/actual returned count, zero if empty), recall, hit rate, context count and latency. Compare E1 with frozen E0 using the same corpus, questions, languages, and three repeats. The threshold for selected precision is 0.38919753, recall >= 0.893580247 and hit rate 1.0. This is an exploratory development-set experiment; held-out evaluation and manual answer verification remain pending. No E1 scores are asserted before execution.
+
+## E1 — Adaptive Context Selection: measured results
+
+Date: 2026-12-12
+Implementation commit: 17c7496
+Baseline commit: 73f9cfc
+
+### Results
+
+| Metric | E0 | E1 |
+|---|---:|---:|
+| Selected Context Precision | 0.299383 | 0.389506 |
+| Evidence Recall | 0.913580 | 0.898148 |
+| Fixed Precision@6 | 0.299383 | 0.293210 |
+| Hit Rate | 1.0000 | 1.0000 |
+| Mean selected chunks | 6.00 | 4.68 |
+| Median retrieval latency (s) | 0.047 | 0.047 |
+| P95 retrieval latency (s) | 0.172 | 0.079 |
+
+### Relative improvement
+
+Selected Context Precision increased by 30.1031%
+relative to the baseline.
+
+Recall decreased by 1.5432 percentage points,
+within the predefined tolerance of 2 percentage points.
+
+Hit Rate remained at 100%.
+
+The average number of selected chunks decreased
+by approximately 22%.
+
+### Reproducibility
+
+The experiment used 30 bilingual questions,
+three repeats per language, and 180 retrieval measurements.
+
+All three pooled repetitions produced identical
+aggregate retrieval quality metrics.
+
+All 38 automated unit and regression tests passed.
+
+### Language-specific results
+
+- Russian selected precision improvement: 28.75%.
+- English selected precision improvement: 31.43%.
+
+### Limitations
+
+Selected Context Precision was introduced after the E0
+ceiling analysis and before implementing E1.
+
+The original fixed Precision@6 metric did not improve.
+
+Evidence annotations are not exhaustive relevance labels.
+Unanswerable questions are excluded from retrieval
+quality aggregates.
+
+The evaluation dataset was also used to guide development.
+Independent validation is still required.
+
+Latency measurements may be affected by model warm-up
+and runtime conditions.
+
+Answer correctness and actual context token savings
+have not yet been independently measured.
+
+### Milestone conclusion
+
+E1 satisfies the experimental pooled selected precision
+target of at least 30% relative improvement, with the
+predefined recall and hit-rate constraints preserved.
+
+Further validation and mentor acceptance of the revised
+metric are required before claiming final assignment success.
+
+### Raw artifacts
+
+- evaluation/advanced/E0-20261212T071319374443Z/
+- evaluation/advanced/E1-20261212T074247783375Z/
+

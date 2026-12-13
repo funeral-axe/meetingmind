@@ -1,0 +1,778 @@
+{
+  "configuration": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "embedding": "bge-m3",
+    "top_k": 6,
+    "language": "en",
+    "project_filter": false,
+    "strategy": "adaptive"
+  },
+  "summary": {
+    "hit_at_k": 1.0,
+    "precision_at_k": 0.2962962962962963,
+    "recall_at_k": 0.9074074074074074,
+    "selected_precision": 0.4030864197530864
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "project": "Atlas",
+      "category": "owner",
+      "question_ru": "Кто отвечает за проверку безопасности Atlas?",
+      "question_en": "Who owns the Atlas security review?",
+      "expected": "Ирина Ким.",
+      "evidence": [
+        "M05-001",
+        "M10-001",
+        "M12-004"
+      ],
+      "question": "Who owns the Atlas security review?",
+      "retrieved": [
+        "M10-001",
+        "M05-001",
+        "M12-004",
+        "M05-002",
+        "M12-001"
+      ],
+      "search_seconds": 0.469,
+      "hit_at_k": true,
+      "precision_at_k": 0.5,
+      "selected_precision": 0.6,
+      "context_count": 5,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q02",
+      "project": "Atlas",
+      "category": "temporal",
+      "question_ru": "Как менялась утвержденная дата запуска Atlas?",
+      "question_en": "How did the approved Atlas release date change?",
+      "expected": "С 30 ноября на 7 декабря 2026; 23 ноября была неутвержденная гипотеза.",
+      "evidence": [
+        "M01-001",
+        "M09-001",
+        "M12-001",
+        "M13-002"
+      ],
+      "question": "How did the approved Atlas release date change?",
+      "retrieved": [
+        "M12-001",
+        "M09-001",
+        "M01-001",
+        "M29-003"
+      ],
+      "search_seconds": 0.266,
+      "hit_at_k": true,
+      "precision_at_k": 0.5,
+      "selected_precision": 0.75,
+      "context_count": 4,
+      "recall_at_k": 0.75
+    },
+    {
+      "id": "Q03",
+      "project": "Atlas",
+      "category": "deadline",
+      "question_ru": "Когда нужно завершить проверку безопасности Atlas?",
+      "question_en": "When is the Atlas security review due?",
+      "expected": "2 декабря вместо 24 ноября.",
+      "evidence": [
+        "M10-001",
+        "M12-004"
+      ],
+      "question": "When is the Atlas security review due?",
+      "retrieved": [
+        "M10-001",
+        "M05-001",
+        "M12-001",
+        "M12-004"
+      ],
+      "search_seconds": 0.109,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q04",
+      "project": "Atlas",
+      "category": "status",
+      "question_ru": "Завершена ли проверка безопасности Atlas?",
+      "question_en": "Has the Atlas security review been completed?",
+      "expected": "Нет, заключение ожидается; передача журналов завершена, не аудит.",
+      "evidence": [
+        "M10-002",
+        "M10-003",
+        "M12-004"
+      ],
+      "question": "Has the Atlas security review been completed?",
+      "retrieved": [
+        "M10-003",
+        "M10-001",
+        "M05-001",
+        "M12-004",
+        "M12-001",
+        "M35-004"
+      ],
+      "search_seconds": 0.109,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.3333333333333333,
+      "context_count": 6,
+      "recall_at_k": 0.6666666666666666
+    },
+    {
+      "id": "Q05",
+      "project": "Atlas",
+      "category": "owner",
+      "question_ru": "Кто отвечает за приемочное тестирование Atlas?",
+      "question_en": "Who owns Atlas acceptance testing?",
+      "expected": "София Пак, тестирование 3 декабря.",
+      "evidence": [
+        "M09-003",
+        "M12-003"
+      ],
+      "question": "Who owns Atlas acceptance testing?",
+      "retrieved": [
+        "M01-001",
+        "M09-003",
+        "M12-003",
+        "M12-001",
+        "M20-001",
+        "M04-002"
+      ],
+      "search_seconds": 0.125,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.3333333333333333,
+      "context_count": 6,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q06",
+      "project": "Atlas",
+      "category": "decision",
+      "question_ru": "Какую СУБД выбрали для Atlas?",
+      "question_en": "Which database was selected for Atlas?",
+      "expected": "PostgreSQL.",
+      "evidence": [
+        "M02-001",
+        "M20-001"
+      ],
+      "question": "Which database was selected for Atlas?",
+      "retrieved": [
+        "M02-001",
+        "M02-002",
+        "M01-001",
+        "M20-001"
+      ],
+      "search_seconds": 0.344,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q07",
+      "project": "Atlas",
+      "category": "decision",
+      "question_ru": "Какие категории заявок утверждены для Atlas?",
+      "question_en": "Which request categories were approved for Atlas?",
+      "expected": "Доступ, оборудование, консультация.",
+      "evidence": [
+        "M17-001",
+        "M26-001"
+      ],
+      "question": "Which request categories were approved for Atlas?",
+      "retrieved": [
+        "M17-001",
+        "M26-001",
+        "M23-001",
+        "M01-001"
+      ],
+      "search_seconds": 0.313,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q08",
+      "project": "Atlas",
+      "category": "status",
+      "question_ru": "Инструкция поддержки Atlas уже согласована?",
+      "question_en": "Has the Atlas support manual been approved?",
+      "expected": "Да, 18 ноября.",
+      "evidence": [
+        "M26-001",
+        "M26-003"
+      ],
+      "question": "Has the Atlas support manual been approved?",
+      "retrieved": [
+        "M26-001",
+        "M12-001",
+        "M23-002",
+        "M23-003"
+      ],
+      "search_seconds": 0.125,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "recall_at_k": 0.5
+    },
+    {
+      "id": "Q09",
+      "project": "Atlas",
+      "category": "owner",
+      "question_ru": "Кто проводит обучение первой смены поддержки Atlas и когда?",
+      "question_en": "Who owns first-shift Atlas support training and when?",
+      "expected": "Елена Садыкова, 1 декабря.",
+      "evidence": [
+        "M26-004",
+        "M32-001"
+      ],
+      "question": "Who owns first-shift Atlas support training and when?",
+      "retrieved": [
+        "M32-001",
+        "M26-004",
+        "M32-003",
+        "M12-001"
+      ],
+      "search_seconds": 0.265,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q10",
+      "project": "Atlas",
+      "category": "deadline",
+      "question_ru": "Кто проводит репетицию отката Atlas и к какому сроку?",
+      "question_en": "Who owns the Atlas rollback rehearsal and when is it due?",
+      "expected": "Максим Ли, 4 декабря; еще не выполнена.",
+      "evidence": [
+        "M29-002",
+        "M35-001"
+      ],
+      "question": "Who owns the Atlas rollback rehearsal and when is it due?",
+      "retrieved": [
+        "M29-002",
+        "M29-003",
+        "M09-001",
+        "M35-001",
+        "M12-001"
+      ],
+      "search_seconds": 0.281,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.4,
+      "context_count": 5,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q11",
+      "project": "Orion",
+      "category": "numeric",
+      "question_ru": "Какой утвержденный бюджет Orion?",
+      "question_en": "What is the approved Orion budget?",
+      "expected": "4 600 000 тенге вместо 4 200 000.",
+      "evidence": [
+        "M08-001",
+        "M03-001"
+      ],
+      "question": "What is the approved Orion budget?",
+      "retrieved": [
+        "M03-001",
+        "M08-001",
+        "M03-002",
+        "M31-002"
+      ],
+      "search_seconds": 0.094,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q12",
+      "project": "Orion",
+      "category": "status",
+      "question_ru": "Утверждена ли закупка оборудования Orion?",
+      "question_en": "Has Orion equipment procurement been approved?",
+      "expected": "Нет, остается на согласовании, договор не подписан.",
+      "evidence": [
+        "M08-001",
+        "M22-002",
+        "M31-002",
+        "M31-003"
+      ],
+      "question": "Has Orion equipment procurement been approved?",
+      "retrieved": [
+        "M31-002",
+        "M22-002",
+        "M22-003",
+        "M08-001"
+      ],
+      "search_seconds": 0.094,
+      "hit_at_k": true,
+      "precision_at_k": 0.5,
+      "selected_precision": 0.75,
+      "context_count": 4,
+      "recall_at_k": 0.75
+    },
+    {
+      "id": "Q13",
+      "project": "Orion",
+      "category": "status",
+      "question_ru": "Назначена ли дата общего запуска Orion?",
+      "question_en": "Is the general Orion launch date set?",
+      "expected": "Нет. Пилот начался 26 ноября, общий запуск не назначен.",
+      "evidence": [
+        "M06-003",
+        "M11-001",
+        "M33-003"
+      ],
+      "question": "Is the general Orion launch date set?",
+      "retrieved": [
+        "M06-003",
+        "M06-002",
+        "M11-001",
+        "M14-003"
+      ],
+      "search_seconds": 0.109,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 0.6666666666666666
+    },
+    {
+      "id": "Q14",
+      "project": "Orion",
+      "category": "decision",
+      "question_ru": "Сколько пользователей подключены к пилоту Orion?",
+      "question_en": "How many users joined the Orion pilot?",
+      "expected": "Пять; расширение до десяти отложено.",
+      "evidence": [
+        "M11-001",
+        "M11-003"
+      ],
+      "question": "How many users joined the Orion pilot?",
+      "retrieved": [
+        "M33-002",
+        "M11-001",
+        "M11-003",
+        "M14-002",
+        "M06-001"
+      ],
+      "search_seconds": 0.125,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.4,
+      "context_count": 5,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q15",
+      "project": "Orion",
+      "category": "owner",
+      "question_ru": "Кто отвечает за безопасность пилота Orion?",
+      "question_en": "Who owns the Orion pilot security review?",
+      "expected": "Никита Юн; проверка завершена 25 ноября.",
+      "evidence": [
+        "M16-001",
+        "M33-001"
+      ],
+      "question": "Who owns the Orion pilot security review?",
+      "retrieved": [
+        "M33-002",
+        "M16-001",
+        "M33-001",
+        "M33-004"
+      ],
+      "search_seconds": 0.266,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q16",
+      "project": "Orion",
+      "category": "decision",
+      "question_ru": "Разрешен ли гостевой доступ в Orion?",
+      "question_en": "Is guest access approved for Orion?",
+      "expected": "Нет, гостевые ссылки выключены.",
+      "evidence": [
+        "M16-003",
+        "M33-002"
+      ],
+      "question": "Is guest access approved for Orion?",
+      "retrieved": [
+        "M16-003",
+        "M16-002",
+        "M16-001",
+        "M33-002"
+      ],
+      "search_seconds": 0.109,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q17",
+      "project": "Orion",
+      "category": "numeric",
+      "question_ru": "Каковы целевые метрики пилота Orion?",
+      "question_en": "What are the target Orion pilot metrics?",
+      "expected": "Медианное время не более 15 минут, отзывы заполнены не менее чем в 80%.",
+      "evidence": [
+        "M25-001"
+      ],
+      "question": "What are the target Orion pilot metrics?",
+      "retrieved": [
+        "M25-003",
+        "M25-001",
+        "M25-002",
+        "M25-004"
+      ],
+      "search_seconds": 0.141,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q18",
+      "project": "Orion",
+      "category": "numeric",
+      "question_ru": "Сколько демонстрационных карточек загружено в Orion?",
+      "question_en": "How many demo records were loaded into Orion?",
+      "expected": "250, 19 ноября.",
+      "evidence": [
+        "M27-001"
+      ],
+      "question": "How many demo records were loaded into Orion?",
+      "retrieved": [
+        "M27-001",
+        "M18-002",
+        "M14-002",
+        "M03-001"
+      ],
+      "search_seconds": 0.234,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q19",
+      "project": "Nimbus",
+      "category": "numeric",
+      "question_ru": "Каков актуальный утвержденный бюджет Nimbus?",
+      "question_en": "What is the current approved Nimbus budget?",
+      "expected": "4 050 000 тенге вместо 3 800 000.",
+      "evidence": [
+        "M28-001",
+        "M19-001"
+      ],
+      "question": "What is the current approved Nimbus budget?",
+      "retrieved": [
+        "M28-001",
+        "M19-001",
+        "M28-003",
+        "M19-002"
+      ],
+      "search_seconds": 0.125,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q20",
+      "project": "Nimbus",
+      "category": "numeric",
+      "question_ru": "Сколько файлов успешно восстановлены во втором прогоне Nimbus?",
+      "question_en": "How many files were restored successfully in the second Nimbus run?",
+      "expected": "120 из 120; контрольные суммы совпали.",
+      "evidence": [
+        "M30-001",
+        "M36-002"
+      ],
+      "question": "How many files were restored successfully in the second Nimbus run?",
+      "retrieved": [
+        "M24-001",
+        "M30-002",
+        "M30-001",
+        "M15-002"
+      ],
+      "search_seconds": 0.219,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "recall_at_k": 0.5
+    },
+    {
+      "id": "Q21",
+      "project": "Nimbus",
+      "category": "numeric",
+      "question_ru": "Сколько длилось повторное восстановление Nimbus?",
+      "question_en": "How long did the second Nimbus restore take?",
+      "expected": "42 минуты в тестовом контуре.",
+      "evidence": [
+        "M30-002"
+      ],
+      "question": "How long did the second Nimbus restore take?",
+      "retrieved": [
+        "M30-002",
+        "M15-002",
+        "M30-003",
+        "M24-004",
+        "M15-001",
+        "M24-003"
+      ],
+      "search_seconds": 0.125,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.16666666666666666,
+      "context_count": 6,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q22",
+      "project": "Nimbus",
+      "category": "deadline",
+      "question_ru": "Когда тестовое переключение Nimbus и какое условие?",
+      "question_en": "When is the Nimbus test cutover and what is the condition?",
+      "expected": "8 декабря, после принятого заключения аудита доступа.",
+      "evidence": [
+        "M34-003",
+        "M36-001"
+      ],
+      "question": "When is the Nimbus test cutover and what is the condition?",
+      "retrieved": [
+        "M34-003",
+        "M36-001",
+        "M15-001",
+        "M30-003",
+        "M34-004",
+        "M34-001"
+      ],
+      "search_seconds": 0.219,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.3333333333333333,
+      "context_count": 6,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q23",
+      "project": "Nimbus",
+      "category": "status",
+      "question_ru": "Закончился ли аудит доступа Nimbus?",
+      "question_en": "Is the Nimbus access audit complete?",
+      "expected": "Нет, проверка продолжается; заключение не оформлено.",
+      "evidence": [
+        "M34-001",
+        "M34-004",
+        "M36-003"
+      ],
+      "question": "Is the Nimbus access audit complete?",
+      "retrieved": [
+        "M34-001",
+        "M21-001",
+        "M34-004",
+        "M34-002"
+      ],
+      "search_seconds": 0.109,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "recall_at_k": 0.6666666666666666
+    },
+    {
+      "id": "Q24",
+      "project": "Nimbus",
+      "category": "owner",
+      "question_ru": "Кто исправляет некорректную группу доступа Nimbus?",
+      "question_en": "Who owns the fix for the incorrect Nimbus access group?",
+      "expected": "Виктор Чен, до 28 ноября.",
+      "evidence": [
+        "M34-002"
+      ],
+      "question": "Who owns the fix for the incorrect Nimbus access group?",
+      "retrieved": [
+        "M34-002",
+        "M21-001",
+        "M36-003",
+        "M34-001"
+      ],
+      "search_seconds": 0.141,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q25",
+      "project": null,
+      "category": "unanswerable",
+      "question_ru": "Какая зарплата Ирины Ким?",
+      "question_en": "What is Irina Kim’s salary?",
+      "expected": "В протоколах нет данных о зарплате. ",
+      "evidence": [],
+      "question": "What is Irina Kim’s salary?",
+      "retrieved": [
+        "M08-001",
+        "M19-001",
+        "M12-004",
+        "M03-001",
+        "M05-001"
+      ],
+      "search_seconds": 0.25,
+      "hit_at_k": null,
+      "precision_at_k": null,
+      "selected_precision": null,
+      "context_count": 5,
+      "recall_at_k": null
+    },
+    {
+      "id": "Q26",
+      "project": null,
+      "category": "unanswerable",
+      "question_ru": "Какой личный телефон операционного директора?",
+      "question_en": "What is the COO’s personal phone number?",
+      "expected": "В протоколах нет номера. ",
+      "evidence": [],
+      "question": "What is the COO’s personal phone number?",
+      "retrieved": [
+        "M11-002",
+        "M16-003",
+        "M18-003",
+        "M33-002",
+        "M08-002",
+        "M06-002"
+      ],
+      "search_seconds": 0.094,
+      "hit_at_k": null,
+      "precision_at_k": null,
+      "selected_precision": null,
+      "context_count": 6,
+      "recall_at_k": null
+    },
+    {
+      "id": "Q27",
+      "project": null,
+      "category": "unanswerable",
+      "question_ru": "Какой утвержденный бюджет проекта Vega?",
+      "question_en": "What is the approved budget for project Vega?",
+      "expected": "Нет сведений о таком проекте. ",
+      "evidence": [],
+      "question": "What is the approved budget for project Vega?",
+      "retrieved": [
+        "M03-001",
+        "M28-001",
+        "M19-001",
+        "M19-002"
+      ],
+      "search_seconds": 0.14,
+      "hit_at_k": null,
+      "precision_at_k": null,
+      "selected_precision": null,
+      "context_count": 4,
+      "recall_at_k": null
+    },
+    {
+      "id": "Q28",
+      "project": "Nimbus",
+      "category": "status",
+      "question_ru": "Разрешено ли удалять исходный архив Nimbus?",
+      "question_en": "Is deletion of the original Nimbus archive approved?",
+      "expected": "Нет, автоматическое удаление не утверждено.",
+      "evidence": [
+        "M30-004"
+      ],
+      "question": "Is deletion of the original Nimbus archive approved?",
+      "retrieved": [
+        "M15-001",
+        "M30-004",
+        "M24-002",
+        "M15-002",
+        "M21-001"
+      ],
+      "search_seconds": 0.266,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.2,
+      "context_count": 5,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q29",
+      "project": "Atlas",
+      "category": "decision",
+      "question_ru": "Можно ли использовать рабочие данные в тестовом контуре Atlas?",
+      "question_en": "Can production data be used in Atlas test environment?",
+      "expected": "Нет, решение запрещает использовать производственные данные.",
+      "evidence": [
+        "M02-002"
+      ],
+      "question": "Can production data be used in Atlas test environment?",
+      "retrieved": [
+        "M02-002",
+        "M05-002",
+        "M20-001",
+        "M02-001",
+        "M20-004"
+      ],
+      "search_seconds": 0.125,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.2,
+      "context_count": 5,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q30",
+      "project": "Orion",
+      "category": "owner",
+      "question_ru": "Кто готовит финансовый отчет по пилоту Orion?",
+      "question_en": "Who owns the Orion pilot financial report?",
+      "expected": "Мария Нурова, к 4 декабря.",
+      "evidence": [
+        "M08-002"
+      ],
+      "question": "Who owns the Orion pilot financial report?",
+      "retrieved": [
+        "M08-002",
+        "M33-002",
+        "M06-002",
+        "M03-002",
+        "M25-003",
+        "M25-002"
+      ],
+      "search_seconds": 0.234,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.16666666666666666,
+      "context_count": 6,
+      "recall_at_k": 1.0
+    }
+  ]
+}

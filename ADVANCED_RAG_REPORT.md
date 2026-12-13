@@ -191,3 +191,5 @@ The optional `rerank_fixed` strategy returns up to six reranked excerpts without
 
 Installation and a two-document CPU sanity check succeeded: the relevant English Atlas security excerpt scored 1.509801, unrelated weather scored -11.019473. This confirms inference only, not quality on the benchmark. E2 results and held-out validation are pending.
 
+
+See [Home replication, E2 results and validation protocol](evaluation/E2_MILESTONE.md).

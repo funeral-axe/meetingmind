@@ -1,0 +1,1540 @@
+{
+  "configuration": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "embedding": "bge-m3",
+    "top_k": 6,
+    "language": "en",
+    "project_filter": false,
+    "strategy": "rerank"
+  },
+  "summary": {
+    "hit_at_k": 1.0,
+    "precision_at_k": 0.3024691358024691,
+    "recall_at_k": 0.9259259259259259,
+    "selected_precision": 0.41172839506172826
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "project": "Atlas",
+      "category": "owner",
+      "question_ru": "Кто отвечает за проверку безопасности Atlas?",
+      "question_en": "Who owns the Atlas security review?",
+      "expected": "Ирина Ким.",
+      "evidence": [
+        "M05-001",
+        "M10-001",
+        "M12-004"
+      ],
+      "question": "Who owns the Atlas security review?",
+      "retrieved": [
+        "M05-001",
+        "M10-001",
+        "M33-004",
+        "M05-002"
+      ],
+      "search_seconds": 4.609,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M05-001",
+          "similarity": 0.5935814269090064,
+          "rerank_score": -1.524599313735962
+        },
+        {
+          "id": "M10-001",
+          "similarity": 0.6009366506716095,
+          "rerank_score": -1.793012261390686
+        },
+        {
+          "id": "M33-004",
+          "similarity": 0.5083780824818166,
+          "rerank_score": -1.829323172569275
+        },
+        {
+          "id": "M05-002",
+          "similarity": 0.558929388969876,
+          "rerank_score": -2.477069854736328
+        }
+      ],
+      "recall_at_k": 0.6666666666666666
+    },
+    {
+      "id": "Q02",
+      "project": "Atlas",
+      "category": "temporal",
+      "question_ru": "Как менялась утвержденная дата запуска Atlas?",
+      "question_en": "How did the approved Atlas release date change?",
+      "expected": "С 30 ноября на 7 декабря 2026; 23 ноября была неутвержденная гипотеза.",
+      "evidence": [
+        "M01-001",
+        "M09-001",
+        "M12-001",
+        "M13-002"
+      ],
+      "question": "How did the approved Atlas release date change?",
+      "retrieved": [
+        "M09-001",
+        "M12-001",
+        "M01-001",
+        "M29-003"
+      ],
+      "search_seconds": 5.453,
+      "hit_at_k": true,
+      "precision_at_k": 0.5,
+      "selected_precision": 0.75,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M09-001",
+          "similarity": 0.6748403669164815,
+          "rerank_score": 2.0707242488861084
+        },
+        {
+          "id": "M12-001",
+          "similarity": 0.7009425759316288,
+          "rerank_score": 0.9395130276679993
+        },
+        {
+          "id": "M01-001",
+          "similarity": 0.6288969516754865,
+          "rerank_score": -0.14980386197566986
+        },
+        {
+          "id": "M29-003",
+          "similarity": 0.6237706848831224,
+          "rerank_score": -2.4966773986816406
+        }
+      ],
+      "recall_at_k": 0.75
+    },
+    {
+      "id": "Q03",
+      "project": "Atlas",
+      "category": "deadline",
+      "question_ru": "Когда нужно завершить проверку безопасности Atlas?",
+      "question_en": "When is the Atlas security review due?",
+      "expected": "2 декабря вместо 24 ноября.",
+      "evidence": [
+        "M10-001",
+        "M12-004"
+      ],
+      "question": "When is the Atlas security review due?",
+      "retrieved": [
+        "M10-001",
+        "M05-001",
+        "M10-003",
+        "M12-004"
+      ],
+      "search_seconds": 4.657,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M10-001",
+          "similarity": 0.7166721383704683,
+          "rerank_score": 2.277475595474243
+        },
+        {
+          "id": "M05-001",
+          "similarity": 0.7027869820596585,
+          "rerank_score": 1.4603896141052246
+        },
+        {
+          "id": "M10-003",
+          "similarity": 0.6527135409587717,
+          "rerank_score": 0.2597246766090393
+        },
+        {
+          "id": "M12-004",
+          "similarity": 0.6728110491955326,
+          "rerank_score": -0.38922858238220215
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q04",
+      "project": "Atlas",
+      "category": "status",
+      "question_ru": "Завершена ли проверка безопасности Atlas?",
+      "question_en": "Has the Atlas security review been completed?",
+      "expected": "Нет, заключение ожидается; передача журналов завершена, не аудит.",
+      "evidence": [
+        "M10-002",
+        "M10-003",
+        "M12-004"
+      ],
+      "question": "Has the Atlas security review been completed?",
+      "retrieved": [
+        "M10-003",
+        "M12-001",
+        "M10-001",
+        "M10-002"
+      ],
+      "search_seconds": 4.656,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M10-003",
+          "similarity": 0.684614239518586,
+          "rerank_score": 1.5186924934387207
+        },
+        {
+          "id": "M12-001",
+          "similarity": 0.6551785859572615,
+          "rerank_score": 0.45412519574165344
+        },
+        {
+          "id": "M10-001",
+          "similarity": 0.6767437825370495,
+          "rerank_score": 0.3600071966648102
+        },
+        {
+          "id": "M10-002",
+          "similarity": 0.6282133460045263,
+          "rerank_score": 0.12177293002605438
+        }
+      ],
+      "recall_at_k": 0.6666666666666666
+    },
+    {
+      "id": "Q05",
+      "project": "Atlas",
+      "category": "owner",
+      "question_ru": "Кто отвечает за приемочное тестирование Atlas?",
+      "question_en": "Who owns Atlas acceptance testing?",
+      "expected": "София Пак, тестирование 3 декабря.",
+      "evidence": [
+        "M09-003",
+        "M12-003"
+      ],
+      "question": "Who owns Atlas acceptance testing?",
+      "retrieved": [
+        "M35-003",
+        "M09-003",
+        "M20-001",
+        "M01-001",
+        "M12-003",
+        "M20-002"
+      ],
+      "search_seconds": 4.953,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.3333333333333333,
+      "context_count": 6,
+      "selected_scores": [
+        {
+          "id": "M35-003",
+          "similarity": 0.487586198757465,
+          "rerank_score": -2.424619674682617
+        },
+        {
+          "id": "M09-003",
+          "similarity": 0.5421080790081401,
+          "rerank_score": -2.7126214504241943
+        },
+        {
+          "id": "M20-001",
+          "similarity": 0.5170665959041326,
+          "rerank_score": -2.9158542156219482
+        },
+        {
+          "id": "M01-001",
+          "similarity": 0.5477441180916396,
+          "rerank_score": -2.930591583251953
+        },
+        {
+          "id": "M12-003",
+          "similarity": 0.5297077965039872,
+          "rerank_score": -2.948981285095215
+        },
+        {
+          "id": "M20-002",
+          "similarity": 0.4930493651551153,
+          "rerank_score": -3.173670768737793
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q06",
+      "project": "Atlas",
+      "category": "decision",
+      "question_ru": "Какую СУБД выбрали для Atlas?",
+      "question_en": "Which database was selected for Atlas?",
+      "expected": "PostgreSQL.",
+      "evidence": [
+        "M02-001",
+        "M20-001"
+      ],
+      "question": "Which database was selected for Atlas?",
+      "retrieved": [
+        "M02-001",
+        "M20-001",
+        "M29-001",
+        "M02-002",
+        "M15-001",
+        "M04-001"
+      ],
+      "search_seconds": 5.438,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.3333333333333333,
+      "context_count": 6,
+      "selected_scores": [
+        {
+          "id": "M02-001",
+          "similarity": 0.5969686267953304,
+          "rerank_score": -2.0970377922058105
+        },
+        {
+          "id": "M20-001",
+          "similarity": 0.5611811395940257,
+          "rerank_score": -3.3268704414367676
+        },
+        {
+          "id": "M29-001",
+          "similarity": 0.5223984976294574,
+          "rerank_score": -5.878404140472412
+        },
+        {
+          "id": "M02-002",
+          "similarity": 0.5781865715980571,
+          "rerank_score": -6.22253942489624
+        },
+        {
+          "id": "M15-001",
+          "similarity": 0.5051871839277267,
+          "rerank_score": -6.364845275878906
+        },
+        {
+          "id": "M04-001",
+          "similarity": 0.5409018026170131,
+          "rerank_score": -6.475313663482666
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q07",
+      "project": "Atlas",
+      "category": "decision",
+      "question_ru": "Какие категории заявок утверждены для Atlas?",
+      "question_en": "Which request categories were approved for Atlas?",
+      "expected": "Доступ, оборудование, консультация.",
+      "evidence": [
+        "M17-001",
+        "M26-001"
+      ],
+      "question": "Which request categories were approved for Atlas?",
+      "retrieved": [
+        "M17-001",
+        "M17-002",
+        "M26-001",
+        "M23-001"
+      ],
+      "search_seconds": 5.39,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M17-001",
+          "similarity": 0.6750762834918625,
+          "rerank_score": 4.741081714630127
+        },
+        {
+          "id": "M17-002",
+          "similarity": 0.5497348904611594,
+          "rerank_score": 0.37023240327835083
+        },
+        {
+          "id": "M26-001",
+          "similarity": 0.5784689532800217,
+          "rerank_score": -0.38930460810661316
+        },
+        {
+          "id": "M23-001",
+          "similarity": 0.5721840259261521,
+          "rerank_score": -0.8297926783561707
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q08",
+      "project": "Atlas",
+      "category": "status",
+      "question_ru": "Инструкция поддержки Atlas уже согласована?",
+      "question_en": "Has the Atlas support manual been approved?",
+      "expected": "Да, 18 ноября.",
+      "evidence": [
+        "M26-001",
+        "M26-003"
+      ],
+      "question": "Has the Atlas support manual been approved?",
+      "retrieved": [
+        "M23-002",
+        "M26-001",
+        "M23-003",
+        "M01-001",
+        "M23-001",
+        "M26-003"
+      ],
+      "search_seconds": 5.375,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.3333333333333333,
+      "context_count": 6,
+      "selected_scores": [
+        {
+          "id": "M23-002",
+          "similarity": 0.6449805998894875,
+          "rerank_score": 0.21198144555091858
+        },
+        {
+          "id": "M26-001",
+          "similarity": 0.6618577434849353,
+          "rerank_score": -0.3723471462726593
+        },
+        {
+          "id": "M23-003",
+          "similarity": 0.6375128868949114,
+          "rerank_score": -2.363327980041504
+        },
+        {
+          "id": "M01-001",
+          "similarity": 0.6242025942562027,
+          "rerank_score": -3.3554818630218506
+        },
+        {
+          "id": "M23-001",
+          "similarity": 0.6002134322357208,
+          "rerank_score": -3.455228567123413
+        },
+        {
+          "id": "M26-003",
+          "similarity": 0.588160528869619,
+          "rerank_score": -3.560945987701416
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q09",
+      "project": "Atlas",
+      "category": "owner",
+      "question_ru": "Кто проводит обучение первой смены поддержки Atlas и когда?",
+      "question_en": "Who owns first-shift Atlas support training and when?",
+      "expected": "Елена Садыкова, 1 декабря.",
+      "evidence": [
+        "M26-004",
+        "M32-001"
+      ],
+      "question": "Who owns first-shift Atlas support training and when?",
+      "retrieved": [
+        "M32-001",
+        "M32-003",
+        "M32-004",
+        "M26-004"
+      ],
+      "search_seconds": 5.469,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M32-001",
+          "similarity": 0.5940115805871501,
+          "rerank_score": -0.6671358942985535
+        },
+        {
+          "id": "M32-003",
+          "similarity": 0.5209594343949076,
+          "rerank_score": -1.3291914463043213
+        },
+        {
+          "id": "M32-004",
+          "similarity": 0.4683795495938714,
+          "rerank_score": -2.2679646015167236
+        },
+        {
+          "id": "M26-004",
+          "similarity": 0.5838979830681335,
+          "rerank_score": -2.7454211711883545
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q10",
+      "project": "Atlas",
+      "category": "deadline",
+      "question_ru": "Кто проводит репетицию отката Atlas и к какому сроку?",
+      "question_en": "Who owns the Atlas rollback rehearsal and when is it due?",
+      "expected": "Максим Ли, 4 декабря; еще не выполнена.",
+      "evidence": [
+        "M29-002",
+        "M35-001"
+      ],
+      "question": "Who owns the Atlas rollback rehearsal and when is it due?",
+      "retrieved": [
+        "M29-002",
+        "M29-003",
+        "M35-001",
+        "M09-001",
+        "M09-003"
+      ],
+      "search_seconds": 6.047,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.4,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M29-002",
+          "similarity": 0.5909256867402863,
+          "rerank_score": -1.0547430515289307
+        },
+        {
+          "id": "M29-003",
+          "similarity": 0.5617969786188916,
+          "rerank_score": -2.9665145874023438
+        },
+        {
+          "id": "M35-001",
+          "similarity": 0.5451419245858528,
+          "rerank_score": -3.2978498935699463
+        },
+        {
+          "id": "M09-001",
+          "similarity": 0.555922660387678,
+          "rerank_score": -3.5898475646972656
+        },
+        {
+          "id": "M09-003",
+          "similarity": 0.5134919285774815,
+          "rerank_score": -3.741720199584961
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q11",
+      "project": "Orion",
+      "category": "numeric",
+      "question_ru": "Какой утвержденный бюджет Orion?",
+      "question_en": "What is the approved Orion budget?",
+      "expected": "4 600 000 тенге вместо 4 200 000.",
+      "evidence": [
+        "M08-001",
+        "M03-001"
+      ],
+      "question": "What is the approved Orion budget?",
+      "retrieved": [
+        "M03-001",
+        "M08-001",
+        "M19-001",
+        "M31-002"
+      ],
+      "search_seconds": 5.062,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M03-001",
+          "similarity": 0.6791688755146759,
+          "rerank_score": 3.79736590385437
+        },
+        {
+          "id": "M08-001",
+          "similarity": 0.651326836526982,
+          "rerank_score": 1.6574251651763916
+        },
+        {
+          "id": "M19-001",
+          "similarity": 0.6075390034134154,
+          "rerank_score": -0.29033100605010986
+        },
+        {
+          "id": "M31-002",
+          "similarity": 0.6182570002385773,
+          "rerank_score": -1.119882345199585
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q12",
+      "project": "Orion",
+      "category": "status",
+      "question_ru": "Утверждена ли закупка оборудования Orion?",
+      "question_en": "Has Orion equipment procurement been approved?",
+      "expected": "Нет, остается на согласовании, договор не подписан.",
+      "evidence": [
+        "M08-001",
+        "M22-002",
+        "M31-002",
+        "M31-003"
+      ],
+      "question": "Has Orion equipment procurement been approved?",
+      "retrieved": [
+        "M31-002",
+        "M08-001",
+        "M22-003",
+        "M03-001",
+        "M22-002"
+      ],
+      "search_seconds": 5.032,
+      "hit_at_k": true,
+      "precision_at_k": 0.5,
+      "selected_precision": 0.6,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M31-002",
+          "similarity": 0.6663146415507128,
+          "rerank_score": 1.8567179441452026
+        },
+        {
+          "id": "M08-001",
+          "similarity": 0.6445922447619514,
+          "rerank_score": 1.7132327556610107
+        },
+        {
+          "id": "M22-003",
+          "similarity": 0.6497324450927396,
+          "rerank_score": 0.7969747185707092
+        },
+        {
+          "id": "M03-001",
+          "similarity": 0.6261378225951796,
+          "rerank_score": 0.7731509208679199
+        },
+        {
+          "id": "M22-002",
+          "similarity": 0.6621023617921864,
+          "rerank_score": 0.7029909491539001
+        }
+      ],
+      "recall_at_k": 0.75
+    },
+    {
+      "id": "Q13",
+      "project": "Orion",
+      "category": "status",
+      "question_ru": "Назначена ли дата общего запуска Orion?",
+      "question_en": "Is the general Orion launch date set?",
+      "expected": "Нет. Пилот начался 26 ноября, общий запуск не назначен.",
+      "evidence": [
+        "M06-003",
+        "M11-001",
+        "M33-003"
+      ],
+      "question": "Is the general Orion launch date set?",
+      "retrieved": [
+        "M06-003",
+        "M11-001",
+        "M14-003",
+        "M33-003"
+      ],
+      "search_seconds": 5.203,
+      "hit_at_k": true,
+      "precision_at_k": 0.5,
+      "selected_precision": 0.75,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M06-003",
+          "similarity": 0.7084317108230355,
+          "rerank_score": 1.9167227745056152
+        },
+        {
+          "id": "M11-001",
+          "similarity": 0.6159697175025983,
+          "rerank_score": 1.0450081825256348
+        },
+        {
+          "id": "M14-003",
+          "similarity": 0.603050362518366,
+          "rerank_score": 0.07715672254562378
+        },
+        {
+          "id": "M33-003",
+          "similarity": 0.5185732488115964,
+          "rerank_score": -0.7381324768066406
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q14",
+      "project": "Orion",
+      "category": "decision",
+      "question_ru": "Сколько пользователей подключены к пилоту Orion?",
+      "question_en": "How many users joined the Orion pilot?",
+      "expected": "Пять; расширение до десяти отложено.",
+      "evidence": [
+        "M11-001",
+        "M11-003"
+      ],
+      "question": "How many users joined the Orion pilot?",
+      "retrieved": [
+        "M33-002",
+        "M11-001",
+        "M06-001",
+        "M14-002"
+      ],
+      "search_seconds": 5.437,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M33-002",
+          "similarity": 0.6506142752762337,
+          "rerank_score": 3.0543477535247803
+        },
+        {
+          "id": "M11-001",
+          "similarity": 0.6315813754741577,
+          "rerank_score": 2.362013101577759
+        },
+        {
+          "id": "M06-001",
+          "similarity": 0.5935014578408135,
+          "rerank_score": 1.6928110122680664
+        },
+        {
+          "id": "M14-002",
+          "similarity": 0.5961869639994046,
+          "rerank_score": 1.5922526121139526
+        }
+      ],
+      "recall_at_k": 0.5
+    },
+    {
+      "id": "Q15",
+      "project": "Orion",
+      "category": "owner",
+      "question_ru": "Кто отвечает за безопасность пилота Orion?",
+      "question_en": "Who owns the Orion pilot security review?",
+      "expected": "Никита Юн; проверка завершена 25 ноября.",
+      "evidence": [
+        "M16-001",
+        "M33-001"
+      ],
+      "question": "Who owns the Orion pilot security review?",
+      "retrieved": [
+        "M33-001",
+        "M16-001",
+        "M33-002",
+        "M33-004"
+      ],
+      "search_seconds": 5.406,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M33-001",
+          "similarity": 0.5900073951437316,
+          "rerank_score": 1.3456655740737915
+        },
+        {
+          "id": "M16-001",
+          "similarity": 0.5977116131129702,
+          "rerank_score": 0.7293034195899963
+        },
+        {
+          "id": "M33-002",
+          "similarity": 0.6052680039061824,
+          "rerank_score": 0.2545153498649597
+        },
+        {
+          "id": "M33-004",
+          "similarity": 0.5859871776242583,
+          "rerank_score": 0.19820350408554077
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q16",
+      "project": "Orion",
+      "category": "decision",
+      "question_ru": "Разрешен ли гостевой доступ в Orion?",
+      "question_en": "Is guest access approved for Orion?",
+      "expected": "Нет, гостевые ссылки выключены.",
+      "evidence": [
+        "M16-003",
+        "M33-002"
+      ],
+      "question": "Is guest access approved for Orion?",
+      "retrieved": [
+        "M16-003",
+        "M33-002",
+        "M16-002",
+        "M33-001"
+      ],
+      "search_seconds": 5.25,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M16-003",
+          "similarity": 0.7243151007449918,
+          "rerank_score": 5.39367151260376
+        },
+        {
+          "id": "M33-002",
+          "similarity": 0.6108269773658789,
+          "rerank_score": 3.516002893447876
+        },
+        {
+          "id": "M16-002",
+          "similarity": 0.6712449805420758,
+          "rerank_score": 2.4057817459106445
+        },
+        {
+          "id": "M33-001",
+          "similarity": 0.5705435444220451,
+          "rerank_score": -3.220958948135376
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q17",
+      "project": "Orion",
+      "category": "numeric",
+      "question_ru": "Каковы целевые метрики пилота Orion?",
+      "question_en": "What are the target Orion pilot metrics?",
+      "expected": "Медианное время не более 15 минут, отзывы заполнены не менее чем в 80%.",
+      "evidence": [
+        "M25-001"
+      ],
+      "question": "What are the target Orion pilot metrics?",
+      "retrieved": [
+        "M25-001",
+        "M25-003",
+        "M25-002",
+        "M25-004",
+        "M14-002"
+      ],
+      "search_seconds": 5.36,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.2,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M25-001",
+          "similarity": 0.6660373012412544,
+          "rerank_score": 4.059056282043457
+        },
+        {
+          "id": "M25-003",
+          "similarity": 0.6667536298253021,
+          "rerank_score": 0.22695794701576233
+        },
+        {
+          "id": "M25-002",
+          "similarity": 0.6132376011241331,
+          "rerank_score": -1.2045669555664062
+        },
+        {
+          "id": "M25-004",
+          "similarity": 0.6123003509431748,
+          "rerank_score": -1.9252848625183105
+        },
+        {
+          "id": "M14-002",
+          "similarity": 0.5815029685208148,
+          "rerank_score": -2.1129183769226074
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q18",
+      "project": "Orion",
+      "category": "numeric",
+      "question_ru": "Сколько демонстрационных карточек загружено в Orion?",
+      "question_en": "How many demo records were loaded into Orion?",
+      "expected": "250, 19 ноября.",
+      "evidence": [
+        "M27-001"
+      ],
+      "question": "How many demo records were loaded into Orion?",
+      "retrieved": [
+        "M27-001",
+        "M18-002",
+        "M27-004",
+        "M27-002"
+      ],
+      "search_seconds": 5.719,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M27-001",
+          "similarity": 0.6206701891048013,
+          "rerank_score": 1.0871769189834595
+        },
+        {
+          "id": "M18-002",
+          "similarity": 0.5669769208376582,
+          "rerank_score": -1.5468521118164062
+        },
+        {
+          "id": "M27-004",
+          "similarity": 0.5207695929593525,
+          "rerank_score": -3.9842209815979004
+        },
+        {
+          "id": "M27-002",
+          "similarity": 0.5099848988602907,
+          "rerank_score": -4.328972339630127
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q19",
+      "project": "Nimbus",
+      "category": "numeric",
+      "question_ru": "Каков актуальный утвержденный бюджет Nimbus?",
+      "question_en": "What is the current approved Nimbus budget?",
+      "expected": "4 050 000 тенге вместо 3 800 000.",
+      "evidence": [
+        "M28-001",
+        "M19-001"
+      ],
+      "question": "What is the current approved Nimbus budget?",
+      "retrieved": [
+        "M28-001",
+        "M19-001",
+        "M19-002",
+        "M28-004"
+      ],
+      "search_seconds": 5.984,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M28-001",
+          "similarity": 0.6894232919582124,
+          "rerank_score": 3.750382661819458
+        },
+        {
+          "id": "M19-001",
+          "similarity": 0.6082300934037717,
+          "rerank_score": 2.261303186416626
+        },
+        {
+          "id": "M19-002",
+          "similarity": 0.5916634957010934,
+          "rerank_score": -1.5667527914047241
+        },
+        {
+          "id": "M28-004",
+          "similarity": 0.5314494175540141,
+          "rerank_score": -2.944805145263672
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q20",
+      "project": "Nimbus",
+      "category": "numeric",
+      "question_ru": "Сколько файлов успешно восстановлены во втором прогоне Nimbus?",
+      "question_en": "How many files were restored successfully in the second Nimbus run?",
+      "expected": "120 из 120; контрольные суммы совпали.",
+      "evidence": [
+        "M30-001",
+        "M36-002"
+      ],
+      "question": "How many files were restored successfully in the second Nimbus run?",
+      "retrieved": [
+        "M24-001",
+        "M30-002",
+        "M30-001",
+        "M36-002"
+      ],
+      "search_seconds": 6.547,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M24-001",
+          "similarity": 0.6418994024812209,
+          "rerank_score": 1.8117765188217163
+        },
+        {
+          "id": "M30-002",
+          "similarity": 0.6095992769716255,
+          "rerank_score": 0.8019924759864807
+        },
+        {
+          "id": "M30-001",
+          "similarity": 0.6031999001502704,
+          "rerank_score": 0.5729973912239075
+        },
+        {
+          "id": "M36-002",
+          "similarity": 0.5121530337880971,
+          "rerank_score": 0.012967707589268684
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q21",
+      "project": "Nimbus",
+      "category": "numeric",
+      "question_ru": "Сколько длилось повторное восстановление Nimbus?",
+      "question_en": "How long did the second Nimbus restore take?",
+      "expected": "42 минуты в тестовом контуре.",
+      "evidence": [
+        "M30-002"
+      ],
+      "question": "How long did the second Nimbus restore take?",
+      "retrieved": [
+        "M30-002",
+        "M24-001",
+        "M36-002",
+        "M30-004",
+        "M24-004",
+        "M30-001"
+      ],
+      "search_seconds": 5.734,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.16666666666666666,
+      "context_count": 6,
+      "selected_scores": [
+        {
+          "id": "M30-002",
+          "similarity": 0.624693386201868,
+          "rerank_score": 4.458044052124023
+        },
+        {
+          "id": "M24-001",
+          "similarity": 0.4944969857779451,
+          "rerank_score": -3.057997226715088
+        },
+        {
+          "id": "M36-002",
+          "similarity": 0.4839779840648747,
+          "rerank_score": -3.106038808822632
+        },
+        {
+          "id": "M30-004",
+          "similarity": 0.4541599615168681,
+          "rerank_score": -3.414085626602173
+        },
+        {
+          "id": "M24-004",
+          "similarity": 0.5013822762098766,
+          "rerank_score": -3.7366437911987305
+        },
+        {
+          "id": "M30-001",
+          "similarity": 0.479520301718775,
+          "rerank_score": -3.8813514709472656
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q22",
+      "project": "Nimbus",
+      "category": "deadline",
+      "question_ru": "Когда тестовое переключение Nimbus и какое условие?",
+      "question_en": "When is the Nimbus test cutover and what is the condition?",
+      "expected": "8 декабря, после принятого заключения аудита доступа.",
+      "evidence": [
+        "M34-003",
+        "M36-001"
+      ],
+      "question": "When is the Nimbus test cutover and what is the condition?",
+      "retrieved": [
+        "M36-001",
+        "M34-003",
+        "M30-003",
+        "M15-001"
+      ],
+      "search_seconds": 6.36,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.5,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M36-001",
+          "similarity": 0.5701632327138595,
+          "rerank_score": 1.3145815134048462
+        },
+        {
+          "id": "M34-003",
+          "similarity": 0.5873666084430594,
+          "rerank_score": -1.13467538356781
+        },
+        {
+          "id": "M30-003",
+          "similarity": 0.5421619070543771,
+          "rerank_score": -1.5551244020462036
+        },
+        {
+          "id": "M15-001",
+          "similarity": 0.5446828055905828,
+          "rerank_score": -2.128664970397949
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q23",
+      "project": "Nimbus",
+      "category": "status",
+      "question_ru": "Закончился ли аудит доступа Nimbus?",
+      "question_en": "Is the Nimbus access audit complete?",
+      "expected": "Нет, проверка продолжается; заключение не оформлено.",
+      "evidence": [
+        "M34-001",
+        "M34-004",
+        "M36-003"
+      ],
+      "question": "Is the Nimbus access audit complete?",
+      "retrieved": [
+        "M34-001",
+        "M34-004",
+        "M36-001",
+        "M21-001",
+        "M21-003"
+      ],
+      "search_seconds": 5.89,
+      "hit_at_k": true,
+      "precision_at_k": 0.3333333333333333,
+      "selected_precision": 0.4,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M34-001",
+          "similarity": 0.7043539848011403,
+          "rerank_score": 2.428177833557129
+        },
+        {
+          "id": "M34-004",
+          "similarity": 0.6707005518826571,
+          "rerank_score": 1.5786598920822144
+        },
+        {
+          "id": "M36-001",
+          "similarity": 0.5718777858639403,
+          "rerank_score": 1.4220404624938965
+        },
+        {
+          "id": "M21-001",
+          "similarity": 0.7012821559723094,
+          "rerank_score": 1.1186448335647583
+        },
+        {
+          "id": "M21-003",
+          "similarity": 0.6039491475805453,
+          "rerank_score": 0.8034363985061646
+        }
+      ],
+      "recall_at_k": 0.6666666666666666
+    },
+    {
+      "id": "Q24",
+      "project": "Nimbus",
+      "category": "owner",
+      "question_ru": "Кто исправляет некорректную группу доступа Nimbus?",
+      "question_en": "Who owns the fix for the incorrect Nimbus access group?",
+      "expected": "Виктор Чен, до 28 ноября.",
+      "evidence": [
+        "M34-002"
+      ],
+      "question": "Who owns the fix for the incorrect Nimbus access group?",
+      "retrieved": [
+        "M34-002",
+        "M36-003",
+        "M21-004",
+        "M34-001"
+      ],
+      "search_seconds": 6.219,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.25,
+      "context_count": 4,
+      "selected_scores": [
+        {
+          "id": "M34-002",
+          "similarity": 0.5896393625853714,
+          "rerank_score": 2.096848249435425
+        },
+        {
+          "id": "M36-003",
+          "similarity": 0.5370132442999025,
+          "rerank_score": -1.524708867073059
+        },
+        {
+          "id": "M21-004",
+          "similarity": 0.4675331375042373,
+          "rerank_score": -5.031092166900635
+        },
+        {
+          "id": "M34-001",
+          "similarity": 0.5229158814376883,
+          "rerank_score": -5.256831169128418
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q25",
+      "project": null,
+      "category": "unanswerable",
+      "question_ru": "Какая зарплата Ирины Ким?",
+      "question_en": "What is Irina Kim’s salary?",
+      "expected": "В протоколах нет данных о зарплате. ",
+      "evidence": [],
+      "question": "What is Irina Kim’s salary?",
+      "retrieved": [
+        "M12-004",
+        "M10-001",
+        "M05-001",
+        "M02-003",
+        "M20-002",
+        "M05-003"
+      ],
+      "search_seconds": 5.0,
+      "hit_at_k": null,
+      "precision_at_k": null,
+      "selected_precision": null,
+      "context_count": 6,
+      "selected_scores": [
+        {
+          "id": "M12-004",
+          "similarity": 0.4245538078913471,
+          "rerank_score": -5.723575115203857
+        },
+        {
+          "id": "M10-001",
+          "similarity": 0.37760648798749274,
+          "rerank_score": -6.211073875427246
+        },
+        {
+          "id": "M05-001",
+          "similarity": 0.40905202789050765,
+          "rerank_score": -6.272525787353516
+        },
+        {
+          "id": "M02-003",
+          "similarity": 0.3825587244226891,
+          "rerank_score": -7.660765171051025
+        },
+        {
+          "id": "M20-002",
+          "similarity": 0.3443060321899325,
+          "rerank_score": -7.66560173034668
+        },
+        {
+          "id": "M05-003",
+          "similarity": 0.3775887337221332,
+          "rerank_score": -7.781869888305664
+        }
+      ],
+      "recall_at_k": null
+    },
+    {
+      "id": "Q26",
+      "project": null,
+      "category": "unanswerable",
+      "question_ru": "Какой личный телефон операционного директора?",
+      "question_en": "What is the COO’s personal phone number?",
+      "expected": "В протоколах нет номера. ",
+      "evidence": [],
+      "question": "What is the COO’s personal phone number?",
+      "retrieved": [
+        "M08-002",
+        "M19-003",
+        "M11-002",
+        "M06-001",
+        "M06-002",
+        "M33-002"
+      ],
+      "search_seconds": 5.0,
+      "hit_at_k": null,
+      "precision_at_k": null,
+      "selected_precision": null,
+      "context_count": 6,
+      "selected_scores": [
+        {
+          "id": "M08-002",
+          "similarity": 0.4407435534168691,
+          "rerank_score": -9.064552307128906
+        },
+        {
+          "id": "M19-003",
+          "similarity": 0.437247000725153,
+          "rerank_score": -9.524505615234375
+        },
+        {
+          "id": "M11-002",
+          "similarity": 0.49383676639870877,
+          "rerank_score": -10.205312728881836
+        },
+        {
+          "id": "M06-001",
+          "similarity": 0.43043762860077617,
+          "rerank_score": -10.335265159606934
+        },
+        {
+          "id": "M06-002",
+          "similarity": 0.4396510219262668,
+          "rerank_score": -10.426289558410645
+        },
+        {
+          "id": "M33-002",
+          "similarity": 0.44485159711379785,
+          "rerank_score": -10.462786674499512
+        }
+      ],
+      "recall_at_k": null
+    },
+    {
+      "id": "Q27",
+      "project": null,
+      "category": "unanswerable",
+      "question_ru": "Какой утвержденный бюджет проекта Vega?",
+      "question_en": "What is the approved budget for project Vega?",
+      "expected": "Нет сведений о таком проекте. ",
+      "evidence": [],
+      "question": "What is the approved budget for project Vega?",
+      "retrieved": [
+        "M03-001",
+        "M28-001",
+        "M19-001",
+        "M08-001",
+        "M03-002"
+      ],
+      "search_seconds": 5.812,
+      "hit_at_k": null,
+      "precision_at_k": null,
+      "selected_precision": null,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M03-001",
+          "similarity": 0.4668897747594728,
+          "rerank_score": -4.509875297546387
+        },
+        {
+          "id": "M28-001",
+          "similarity": 0.4482182593215621,
+          "rerank_score": -6.261288642883301
+        },
+        {
+          "id": "M19-001",
+          "similarity": 0.4410011864603629,
+          "rerank_score": -6.474198818206787
+        },
+        {
+          "id": "M08-001",
+          "similarity": 0.41497699156197854,
+          "rerank_score": -6.874964237213135
+        },
+        {
+          "id": "M03-002",
+          "similarity": 0.41800020074842215,
+          "rerank_score": -7.086146354675293
+        }
+      ],
+      "recall_at_k": null
+    },
+    {
+      "id": "Q28",
+      "project": "Nimbus",
+      "category": "status",
+      "question_ru": "Разрешено ли удалять исходный архив Nimbus?",
+      "question_en": "Is deletion of the original Nimbus archive approved?",
+      "expected": "Нет, автоматическое удаление не утверждено.",
+      "evidence": [
+        "M30-004"
+      ],
+      "question": "Is deletion of the original Nimbus archive approved?",
+      "retrieved": [
+        "M30-004",
+        "M36-001",
+        "M24-002",
+        "M19-004",
+        "M24-003"
+      ],
+      "search_seconds": 5.844,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.2,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M30-004",
+          "similarity": 0.5880249528825395,
+          "rerank_score": 3.706674098968506
+        },
+        {
+          "id": "M36-001",
+          "similarity": 0.5441768449472725,
+          "rerank_score": -2.8830008506774902
+        },
+        {
+          "id": "M24-002",
+          "similarity": 0.5679675693627985,
+          "rerank_score": -2.9689910411834717
+        },
+        {
+          "id": "M19-004",
+          "similarity": 0.5015100834953721,
+          "rerank_score": -3.6882193088531494
+        },
+        {
+          "id": "M24-003",
+          "similarity": 0.5022902480517967,
+          "rerank_score": -3.9362778663635254
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q29",
+      "project": "Atlas",
+      "category": "decision",
+      "question_ru": "Можно ли использовать рабочие данные в тестовом контуре Atlas?",
+      "question_en": "Can production data be used in Atlas test environment?",
+      "expected": "Нет, решение запрещает использовать производственные данные.",
+      "evidence": [
+        "M02-002"
+      ],
+      "question": "Can production data be used in Atlas test environment?",
+      "retrieved": [
+        "M02-002",
+        "M20-001",
+        "M20-002",
+        "M02-001",
+        "M20-003"
+      ],
+      "search_seconds": 5.235,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.2,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M02-002",
+          "similarity": 0.6669986248610241,
+          "rerank_score": 5.051471710205078
+        },
+        {
+          "id": "M20-001",
+          "similarity": 0.59139053924207,
+          "rerank_score": -3.984638214111328
+        },
+        {
+          "id": "M20-002",
+          "similarity": 0.5515454492921158,
+          "rerank_score": -5.668759346008301
+        },
+        {
+          "id": "M02-001",
+          "similarity": 0.5792992900131605,
+          "rerank_score": -5.775121212005615
+        },
+        {
+          "id": "M20-003",
+          "similarity": 0.5566397905350364,
+          "rerank_score": -6.116394996643066
+        }
+      ],
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "Q30",
+      "project": "Orion",
+      "category": "owner",
+      "question_ru": "Кто готовит финансовый отчет по пилоту Orion?",
+      "question_en": "Who owns the Orion pilot financial report?",
+      "expected": "Мария Нурова, к 4 декабря.",
+      "evidence": [
+        "M08-002"
+      ],
+      "question": "Who owns the Orion pilot financial report?",
+      "retrieved": [
+        "M08-002",
+        "M11-002",
+        "M31-003",
+        "M25-003",
+        "M33-004"
+      ],
+      "search_seconds": 5.734,
+      "hit_at_k": true,
+      "precision_at_k": 0.16666666666666666,
+      "selected_precision": 0.2,
+      "context_count": 5,
+      "selected_scores": [
+        {
+          "id": "M08-002",
+          "similarity": 0.622022139972473,
+          "rerank_score": 2.0051016807556152
+        },
+        {
+          "id": "M11-002",
+          "similarity": 0.5236456749622758,
+          "rerank_score": -2.294769763946533
+        },
+        {
+          "id": "M31-003",
+          "similarity": 0.5253041320546389,
+          "rerank_score": -3.039740562438965
+        },
+        {
+          "id": "M25-003",
+          "similarity": 0.5308094182852777,
+          "rerank_score": -3.455721616744995
+        },
+        {
+          "id": "M33-004",
+          "similarity": 0.5105420807489451,
+          "rerank_score": -3.8919479846954346
+        }
+      ],
+      "recall_at_k": 1.0
+    }
+  ]
+}

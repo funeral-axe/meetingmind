@@ -1,0 +1,124 @@
+[
+  {
+    "id": "V01",
+    "project": "Atlas",
+    "question_ru": "Какой способ отката выбрали для первого релиза Atlas и что происходит с уже записанными заявками?",
+    "question_en": "Which rollback method was selected for the first Atlas release, and what happens to existing requests?",
+    "expected": "Восстановление предыдущей версии приложения без изменения уже записанных заявок.",
+    "evidence": [
+      "M29-001",
+      "M35-001"
+    ]
+  },
+  {
+    "id": "V02",
+    "project": "Atlas",
+    "question_ru": "Согласованы ли сроки обслуживания (SLA) по категориям заявок Atlas?",
+    "question_en": "Have service-level deadlines (SLAs) for Atlas request categories been approved?",
+    "expected": "Нет, SLA не утверждены, сроки в интерфейсе не обещают.",
+    "evidence": [
+      "M17-004"
+    ]
+  },
+  {
+    "id": "V03",
+    "project": "Atlas",
+    "question_ru": "В какой версии инструкции Atlas планируется добавить FAQ по оборудованию?",
+    "question_en": "Which version of the Atlas support manual is intended to include the equipment FAQ?",
+    "expected": "В следующей версии; сейчас достаточно трех базовых сценариев.",
+    "evidence": [
+      "M23-004"
+    ]
+  },
+  {
+    "id": "V04",
+    "project": "Atlas",
+    "question_ru": "Сколько учебных сценариев для первой смены Atlas подготовили и сколько из них проверяют возврат на уточнение?",
+    "question_en": "How many training scenarios were prepared for the first Atlas support shift, and how many cover returning a request for clarification?",
+    "expected": "Шесть сценариев, два проверяют возврат на уточнение.",
+    "evidence": [
+      "M32-002"
+    ]
+  },
+  {
+    "id": "V05",
+    "project": "Orion",
+    "question_ru": "Как часто согласовано резервное копирование тестового контура Orion?",
+    "question_en": "How often should the Orion test environment be backed up under the approved plan?",
+    "expected": "Ежедневно.",
+    "evidence": [
+      "M18-004"
+    ]
+  },
+  {
+    "id": "V06",
+    "project": "Orion",
+    "question_ru": "Уже проверяли полноценное восстановление тестовой базы Orion или только резервную копию?",
+    "question_en": "Has a full restore of the Orion test database already been tested, or only the backup?",
+    "expected": "Проверили резервную копию; полноценное восстановление еще не проверяли.",
+    "evidence": [
+      "M27-002"
+    ]
+  },
+  {
+    "id": "V07",
+    "project": "Orion",
+    "question_ru": "Кто должен подготовить форму измерений пилота Orion и к какой дате?",
+    "question_en": "Who is responsible for preparing the Orion pilot measurement form and by what date?",
+    "expected": "Дана Исаева, к 25 ноября.",
+    "evidence": [
+      "M25-004"
+    ]
+  },
+  {
+    "id": "V08",
+    "project": "Orion",
+    "question_ru": "Утвержден ли автоматический экспорт результатов пилота Orion в BI?",
+    "question_en": "Has automatic export of Orion pilot results to BI been approved?",
+    "expected": "Нет, предложен на будущее.",
+    "evidence": [
+      "M25-004"
+    ]
+  },
+  {
+    "id": "V09",
+    "project": "Nimbus",
+    "question_ru": "Что необходимо сохранить при переносе одноименных отчетов разных подразделений Nimbus?",
+    "question_en": "What must be preserved when migrating Nimbus reports with identical names from different departments?",
+    "expected": "Исходные идентификаторы и ограничения доступа.",
+    "evidence": [
+      "M21-002"
+    ]
+  },
+  {
+    "id": "V10",
+    "project": "Nimbus",
+    "question_ru": "Как решено обрабатывать ошибки доступа Nimbus: автоматически расширять права или разбирать ошибки вручную?",
+    "question_en": "How should Nimbus access errors be handled: by automatically expanding permissions or by investigating errors manually?",
+    "expected": "Автоматическое расширение прав отклонено; ошибки регистрируют и разбирают вручную.",
+    "evidence": [
+      "M21-004"
+    ]
+  },
+  {
+    "id": "V11",
+    "project": "Nimbus",
+    "question_ru": "Каковы результаты именно первого прогона восстановления Nimbus, включая несовпадения контрольных сумм?",
+    "question_en": "What were the results of the first Nimbus restore run specifically, including checksum mismatches?",
+    "expected": "117 из 120 совпали; три файла потребовали повторной выгрузки, несовпадения относятся к вложениям старого формата.",
+    "evidence": [
+      "M24-001",
+      "M24-002"
+    ]
+  },
+  {
+    "id": "V12",
+    "project": "Nimbus",
+    "question_ru": "На что направили дополнительные 250 000 тенге при пересмотре сметы Nimbus?",
+    "question_en": "What were the additional 250,000 tenge allocated to when the Nimbus budget was revised?",
+    "expected": "На обработку вложений старого формата.",
+    "evidence": [
+      "M28-001"
+    ]
+  }
+]

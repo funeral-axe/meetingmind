@@ -227,6 +227,3 @@ A separate generation-stage guard now checks explicit capitalized Latin project 
 
 ## Final regression verification - 2026-12-13
 All 57 automated tests passed. Live Advanced RAG checks confirmed abstention for unknown projects Vega and Aurora without LLM generation, the correct Orion budget of KZT 4,600,000, and abstention for the unavailable salary information. No language leakage was observed in the repeated salary test. These targeted checks do not guarantee general hallucination prevention. Retrieval benchmark results remain unchanged.
-
-## Final regression verification - 2026-12-13
-All 57 automated tests passed. Live Advanced RAG checks confirmed abstention for unknown projects Vega and Aurora without LLM generation, the correct Orion budget of KZT 4,600,000, and abstention for the unavailable salary information. No language leakage was observed in the repeated salary test. These targeted checks do not guarantee general hallucination prevention. Retrieval benchmark results remain unchanged.

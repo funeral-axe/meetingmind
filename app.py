@@ -113,6 +113,11 @@ def parse_question(body):
         if not isinstance(value, bool):
             raise ValueError('Invalid boolean option.')
         filters[name] = value
+    if 'retrieval_strategy' in body:
+        mode = body['retrieval_strategy']
+        if not isinstance(mode, str) or mode not in ('basic', 'adaptive', 'rerank'):
+            raise ValueError('Invalid retrieval strategy.')
+        filters['retrieval_strategy'] = mode
     return q, filters
 
 

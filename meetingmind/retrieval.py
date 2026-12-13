@@ -3,8 +3,12 @@ import os
 from .db import search
 
 
-def strategy():
-    value = os.getenv('RAG_STRATEGY', 'basic').strip().lower()
+def strategy(value=None):
+    if value is None:
+        value = os.getenv('RAG_STRATEGY', 'basic')
+    if not isinstance(value, str):
+        raise ValueError('Invalid retrieval strategy')
+    value = value.strip().lower()
     if value not in ('basic', 'adaptive', 'rerank', 'rerank_fixed'):
         raise ValueError('RAG_STRATEGY must be basic, adaptive, rerank or rerank_fixed')
     return value
@@ -26,9 +30,9 @@ def select_context(rows, *, minimum=4, margin=0.01, score_key='similarity'):
     return rows[:end]
 
 
-def retrieve(settings, client, question, *, project=None, department=None, latest=False, search_fn=None):
+def retrieve(settings, client, question, *, project=None, department=None, latest=False, search_fn=None, retrieval_strategy=None):
     vector = client.embed([question])[0]
-    mode = strategy()
+    mode = strategy(retrieval_strategy)
     if mode in ('rerank', 'rerank_fixed'):
         from . import reranker
         candidates = (search_fn or search)(settings, vector, project=project,

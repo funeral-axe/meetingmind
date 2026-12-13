@@ -193,3 +193,40 @@ Installation and a two-document CPU sanity check succeeded: the relevant English
 
 
 See [Home replication, E2 results and validation protocol](evaluation/E2_MILESTONE.md).
+
+## 7. New-question validation and final retrieval conclusion (2026-12-13)
+
+Validation commit: `21443368906a6d4249cf51ed9fdf3e761a3dfed1`. Dataset: [validation_questions.json](evaluation/validation_questions.json). Raw results: [validation run](evaluation/advanced/VALIDATION-20261213T143937154907Z/SUMMARY.md).
+
+The 12 new answerable bilingual question IDs were frozen after E2 development and evaluated without changing the retrieval parameters. One pass per language and strategy (72 requests), same synthetic corpus and unrestricted scope.
+
+| Metric | Basic E0 | Adaptive E1 | Rerank E2 |
+|---|---:|---:|---:|
+| Selected context precision | 0.1806 | 0.2049 | 0.2549 |
+| Evidence recall | 0.9583 | 0.9167 | 1.0000 |
+| Fixed precision@6 | 0.1806 | 0.1667 | 0.1944 |
+| Hit rate | 1.0000 | 1.0000 | 1.0000 |
+| Mean chunks | 6.00 | 5.00 | 4.75 |
+| Mean serialized context characters | 3123.3 | 2604.4 | 2503.4 |
+| Median search (s) | 0.079 | 0.078 | 6.156 |
+| Relative selected precision gain | 0% | 13.46% | 41.15% |
+
+E2 recovered all annotated evidence in the validation cases, including V01, where both E0 and E1 missed one of two sources. E1 lost one annotated source for V11 in both languages relative to E0; E2 recovered it. E2 reduced serialized context length by approximately 19.85%; characters are not token counts. The primary development benchmark showed +35.88% selected context precision and recall 0.9228 vs 0.9136, while fixed precision@6 improved only slightly. E2 used two repeats per language rather than three due to laptop stability; the two completed pooled quality measurements agreed. The interrupted E2 attempt is not counted as a completed run. There are 840 completed development retrieval requests and 72 validation requests; repeated runs and translated questions are not independent observations.
+
+E2 meets the amended selected-context precision threshold and recall/hit guardrails on both question sets, but not the original fixed-K 30% target. The threshold applies to annotated evidence density, not end-to-end answer correctness. The mentor must assess acceptance of the amended metric. Validation is new-question evaluation on the same synthetic corpus, with non-exhaustive evidence labels and a single pass; independent external evaluation, broader workloads and calibrated relevance remain future work. E2 incurs substantial CPU latency (5.523 s median on development questions at home versus 0.117 s E0). Offer E1 as the fast everyday option and E2 as a deliberate quality-oriented option rather than asserting E2 is universally superior. No tuning is performed against the new validation set. Answer factuality and abstention require manual checks separately.
+
+## 8. Demonstration interface
+
+The browser explicitly chooses Basic, Adaptive or Advanced RAG per request; RAG-off remains available. Backend requests without a strategy preserve the existing environment-based behavior. The selected strategy is forwarded to the same retrieval function used by the benchmark, without changing process-wide environment variables. Dense cosine scores and cross-encoder logits are displayed separately. UI verification and manual answer review must be recorded after running the final local tests.
+
+## 9. Manual end-to-end review and grounding hardening (2026-12-13)
+
+Before the grounding fix, five Russian questions were run in the UI under each of the three strategies (15 answers). The first-run Nimbus restore (117/120, three retries), general Orion launch (not scheduled), and Atlas security owner/deadline (Irina Kim, 2 December) were factually correct in all modes. All three salary answers abstained, but Advanced included unintended Chinese text. For the non-existent Vega project, Basic and Adaptive abstained, whereas Advanced incorrectly attributed Orion's 4,600,000 KZT budget to Vega using M08-001. Thus 14/15 answers were factually acceptable in this small manual check; this is not an estimate of general answer accuracy. The first three questions were tested with 6/4/4, 6/4/5 and 6/5/4 selected chunks respectively (Basic/Adaptive/Advanced). The Basic run for the first question included cold-start effects; UI timings are not a controlled speed benchmark. Citation presence alone did not detect the wrong-entity answer; no-citation warnings on correct abstentions are a known limitation.
+
+A separate generation-stage guard now checks explicit capitalized Latin project identifiers following the English or Russian word for project against retrieved project metadata. If any such requested identifier has no matching retrieved project, the system returns the existing no-matching-evidence response without invoking the generator. It is not general entity extraction, semantic claim verification, or a calibrated abstention classifier. A conservative system instruction emphasizes matching the entity, abstaining when evidence is insufficient, and keeping the answer in the question language. Language leakage is not guaranteed to be eliminated. Retrieval rankings, selection, and benchmark code are unchanged; the reported E0/E1/E2 metrics describe retrieval before this generation guard. Manual post-fix verification is pending.
+
+## Final regression verification - 2026-12-13
+All 57 automated tests passed. Live Advanced RAG checks confirmed abstention for unknown projects Vega and Aurora without LLM generation, the correct Orion budget of KZT 4,600,000, and abstention for the unavailable salary information. No language leakage was observed in the repeated salary test. These targeted checks do not guarantee general hallucination prevention. Retrieval benchmark results remain unchanged.
+
+## Final regression verification - 2026-12-13
+All 57 automated tests passed. Live Advanced RAG checks confirmed abstention for unknown projects Vega and Aurora without LLM generation, the correct Orion budget of KZT 4,600,000, and abstention for the unavailable salary information. No language leakage was observed in the repeated salary test. These targeted checks do not guarantee general hallucination prevention. Retrieval benchmark results remain unchanged.

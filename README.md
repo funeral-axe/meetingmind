@@ -146,3 +146,13 @@ Suggested demonstration: briefly show this README and JSON files; show DB counts
 The video demonstrates the MeetingMind application, its architecture, local vector database, embedding model, LLM integration, RAG pipeline, and user interface.
 
 [Watch the MeetingMind RAG Demo on Google Drive](https://drive.google.com/drive/folders/1fvk7RbZH_g1TMdOe_MutQS5Dy5ayKUyj?usp=sharing)
+
+## Module 4 — Advanced RAG
+
+See [research report](ADVANCED_RAG_REPORT.md) and [E2 milestone](evaluation/E2_MILESTONE.md) for the baseline, experiments, results and limitations. The browser offers Basic (dense top-6), Adaptive (score-gap context selection), and Advanced (20 dense candidates, multilingual cross-encoder, adaptive selection). Advanced requires the optional CPU reranker dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-reranker.txt
+```
+
+The model downloads into the ignored `models/reranker` directory on first use. The browser defaults to Adaptive; API/CLI requests without an explicit strategy use `RAG_STRATEGY` (default `basic`). Advanced is slower on CPU; the other strategies do not load the reranker. RAG-off bypasses retrieval. To reproduce the measurements in PowerShell, set `$env:RAG_STRATEGY` to `basic`, `adaptive`, or `rerank`, then run `python -m meetingmind.benchmark_advanced --label YOUR-LABEL --repeats 2` with the project virtual environment. For the new-question validation, use `python -m meetingmind.validate_advanced`. See raw reports for exact experiment conditions. All corpus documents are synthetic.

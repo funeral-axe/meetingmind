@@ -1,0 +1,534 @@
+[
+  {
+    "id": "V01",
+    "language": "ru",
+    "question": "Какой способ отката выбрали для первого релиза Atlas и что происходит с уже записанными заявками?",
+    "gold": [
+      "M29-001",
+      "M35-001"
+    ],
+    "retrieved": [
+      "M29-001",
+      "M29-003",
+      "M29-004",
+      "M29-002"
+    ],
+    "recall": 0.5,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.25,
+    "hit": 1.0,
+    "chunks": 4,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2066
+  },
+  {
+    "id": "V02",
+    "language": "ru",
+    "question": "Согласованы ли сроки обслуживания (SLA) по категориям заявок Atlas?",
+    "gold": [
+      "M17-004"
+    ],
+    "retrieved": [
+      "M17-004",
+      "M17-001",
+      "M26-001",
+      "M04-001",
+      "M01-001",
+      "M01-002"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.16666666666666666,
+    "hit": 1.0,
+    "chunks": 6,
+    "search_seconds": 0.09400000000005093,
+    "context_chars": 2999
+  },
+  {
+    "id": "V03",
+    "language": "ru",
+    "question": "В какой версии инструкции Atlas планируется добавить FAQ по оборудованию?",
+    "gold": [
+      "M23-004"
+    ],
+    "retrieved": [
+      "M23-004",
+      "M23-001",
+      "M23-003",
+      "M12-001",
+      "M26-002",
+      "M26-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.16666666666666666,
+    "hit": 1.0,
+    "chunks": 6,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 3093
+  },
+  {
+    "id": "V04",
+    "language": "ru",
+    "question": "Сколько учебных сценариев для первой смены Atlas подготовили и сколько из них проверяют возврат на уточнение?",
+    "gold": [
+      "M32-002"
+    ],
+    "retrieved": [
+      "M32-002",
+      "M32-001",
+      "M35-001",
+      "M32-003",
+      "M29-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2763
+  },
+  {
+    "id": "V05",
+    "language": "ru",
+    "question": "Как часто согласовано резервное копирование тестового контура Orion?",
+    "gold": [
+      "M18-004"
+    ],
+    "retrieved": [
+      "M18-004",
+      "M27-002",
+      "M22-004",
+      "M22-002",
+      "M22-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.09400000000005093,
+    "context_chars": 2664
+  },
+  {
+    "id": "V06",
+    "language": "ru",
+    "question": "Уже проверяли полноценное восстановление тестовой базы Orion или только резервную копию?",
+    "gold": [
+      "M27-002"
+    ],
+    "retrieved": [
+      "M27-002",
+      "M18-004",
+      "M33-004",
+      "M27-004",
+      "M27-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2599
+  },
+  {
+    "id": "V07",
+    "language": "ru",
+    "question": "Кто должен подготовить форму измерений пилота Orion и к какой дате?",
+    "gold": [
+      "M25-004"
+    ],
+    "retrieved": [
+      "M25-004",
+      "M08-002",
+      "M25-001",
+      "M14-002",
+      "M25-002"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2491
+  },
+  {
+    "id": "V08",
+    "language": "ru",
+    "question": "Утвержден ли автоматический экспорт результатов пилота Orion в BI?",
+    "gold": [
+      "M25-004"
+    ],
+    "retrieved": [
+      "M25-004",
+      "M33-003",
+      "M31-003",
+      "M33-001",
+      "M25-001",
+      "M06-003"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.16666666666666666,
+    "hit": 1.0,
+    "chunks": 6,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2955
+  },
+  {
+    "id": "V09",
+    "language": "ru",
+    "question": "Что необходимо сохранить при переносе одноименных отчетов разных подразделений Nimbus?",
+    "gold": [
+      "M21-002"
+    ],
+    "retrieved": [
+      "M21-002",
+      "M15-001",
+      "M24-002",
+      "M30-004",
+      "M28-004"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2772
+  },
+  {
+    "id": "V10",
+    "language": "ru",
+    "question": "Как решено обрабатывать ошибки доступа Nimbus: автоматически расширять права или разбирать ошибки вручную?",
+    "gold": [
+      "M21-004"
+    ],
+    "retrieved": [
+      "M21-004",
+      "M36-003",
+      "M21-001",
+      "M21-003"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.25,
+    "hit": 1.0,
+    "chunks": 4,
+    "search_seconds": 0.07900000000017826,
+    "context_chars": 2067
+  },
+  {
+    "id": "V11",
+    "language": "ru",
+    "question": "Каковы результаты именно первого прогона восстановления Nimbus, включая несовпадения контрольных сумм?",
+    "gold": [
+      "M24-001",
+      "M24-002"
+    ],
+    "retrieved": [
+      "M24-001",
+      "M24-004",
+      "M30-001",
+      "M24-003",
+      "M30-002"
+    ],
+    "recall": 0.5,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2908
+  },
+  {
+    "id": "V12",
+    "language": "ru",
+    "question": "На что направили дополнительные 250 000 тенге при пересмотре сметы Nimbus?",
+    "gold": [
+      "M28-001"
+    ],
+    "retrieved": [
+      "M28-001",
+      "M19-002",
+      "M19-001",
+      "M28-002"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.25,
+    "hit": 1.0,
+    "chunks": 4,
+    "search_seconds": 0.0929999999998472,
+    "context_chars": 2097
+  },
+  {
+    "id": "V01",
+    "language": "en",
+    "question": "Which rollback method was selected for the first Atlas release, and what happens to existing requests?",
+    "gold": [
+      "M29-001",
+      "M35-001"
+    ],
+    "retrieved": [
+      "M29-001",
+      "M29-003",
+      "M12-001",
+      "M09-001",
+      "M01-001"
+    ],
+    "recall": 0.5,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07900000000017826,
+    "context_chars": 2563
+  },
+  {
+    "id": "V02",
+    "language": "en",
+    "question": "Have service-level deadlines (SLAs) for Atlas request categories been approved?",
+    "gold": [
+      "M17-004"
+    ],
+    "retrieved": [
+      "M26-001",
+      "M17-001",
+      "M17-004",
+      "M04-001",
+      "M01-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.06199999999989814,
+    "context_chars": 2576
+  },
+  {
+    "id": "V03",
+    "language": "en",
+    "question": "Which version of the Atlas support manual is intended to include the equipment FAQ?",
+    "gold": [
+      "M23-004"
+    ],
+    "retrieved": [
+      "M23-004",
+      "M26-002",
+      "M23-001",
+      "M23-003",
+      "M26-001",
+      "M12-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.16666666666666666,
+    "hit": 1.0,
+    "chunks": 6,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 3093
+  },
+  {
+    "id": "V04",
+    "language": "en",
+    "question": "How many training scenarios were prepared for the first Atlas support shift, and how many cover returning a request for clarification?",
+    "gold": [
+      "M32-002"
+    ],
+    "retrieved": [
+      "M32-002",
+      "M35-001",
+      "M23-004",
+      "M23-001",
+      "M32-001",
+      "M26-004"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.16666666666666666,
+    "hit": 1.0,
+    "chunks": 6,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 3191
+  },
+  {
+    "id": "V05",
+    "language": "en",
+    "question": "How often should the Orion test environment be backed up under the approved plan?",
+    "gold": [
+      "M18-004"
+    ],
+    "retrieved": [
+      "M18-004",
+      "M27-002",
+      "M18-002",
+      "M22-002",
+      "M18-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2663
+  },
+  {
+    "id": "V06",
+    "language": "en",
+    "question": "Has a full restore of the Orion test database already been tested, or only the backup?",
+    "gold": [
+      "M27-002"
+    ],
+    "retrieved": [
+      "M27-002",
+      "M18-004",
+      "M27-004",
+      "M27-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.25,
+    "hit": 1.0,
+    "chunks": 4,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2071
+  },
+  {
+    "id": "V07",
+    "language": "en",
+    "question": "Who is responsible for preparing the Orion pilot measurement form and by what date?",
+    "gold": [
+      "M25-004"
+    ],
+    "retrieved": [
+      "M25-004",
+      "M08-002",
+      "M25-001",
+      "M25-002"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.25,
+    "hit": 1.0,
+    "chunks": 4,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 1922
+  },
+  {
+    "id": "V08",
+    "language": "en",
+    "question": "Has automatic export of Orion pilot results to BI been approved?",
+    "gold": [
+      "M25-004"
+    ],
+    "retrieved": [
+      "M25-004",
+      "M33-003",
+      "M06-003",
+      "M11-003",
+      "M25-001",
+      "M11-001"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.16666666666666666,
+    "hit": 1.0,
+    "chunks": 6,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2685
+  },
+  {
+    "id": "V09",
+    "language": "en",
+    "question": "What must be preserved when migrating Nimbus reports with identical names from different departments?",
+    "gold": [
+      "M21-002"
+    ],
+    "retrieved": [
+      "M21-002",
+      "M15-001",
+      "M24-002",
+      "M36-004",
+      "M19-004",
+      "M15-002"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.16666666666666666,
+    "hit": 1.0,
+    "chunks": 6,
+    "search_seconds": 0.07900000000017826,
+    "context_chars": 3252
+  },
+  {
+    "id": "V10",
+    "language": "en",
+    "question": "How should Nimbus access errors be handled: by automatically expanding permissions or by investigating errors manually?",
+    "gold": [
+      "M21-004"
+    ],
+    "retrieved": [
+      "M21-004",
+      "M21-001",
+      "M21-003",
+      "M34-001",
+      "M36-003"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.2,
+    "hit": 1.0,
+    "chunks": 5,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2574
+  },
+  {
+    "id": "V11",
+    "language": "en",
+    "question": "What were the results of the first Nimbus restore run specifically, including checksum mismatches?",
+    "gold": [
+      "M24-001",
+      "M24-002"
+    ],
+    "retrieved": [
+      "M24-001",
+      "M30-001",
+      "M30-002",
+      "M24-004"
+    ],
+    "recall": 0.5,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.25,
+    "hit": 1.0,
+    "chunks": 4,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2344
+  },
+  {
+    "id": "V12",
+    "language": "en",
+    "question": "What were the additional 250,000 tenge allocated to when the Nimbus budget was revised?",
+    "gold": [
+      "M28-001"
+    ],
+    "retrieved": [
+      "M28-001",
+      "M19-002",
+      "M19-001",
+      "M28-002"
+    ],
+    "recall": 1.0,
+    "fixed_precision": 0.16666666666666666,
+    "selected_precision": 0.25,
+    "hit": 1.0,
+    "chunks": 4,
+    "search_seconds": 0.07799999999997453,
+    "context_chars": 2097
+  }
+]

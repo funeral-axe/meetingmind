@@ -83,6 +83,10 @@ def main():
         'meetings': counts['meetings'], 'chunks': counts['chunks'],
         'repeats': a.repeats, 'languages': ['ru', 'en'],
     }
+    if strategy() in ('rerank', 'rerank_fixed'):
+        from .reranker import configuration
+        metadata['reranker'] = configuration()
+        metadata['reranker_warmup'] = 'one dummy pair per language process, excluded from timings'
     (out/'metadata.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     runs = []
     client = OllamaClient(settings)
@@ -97,7 +101,7 @@ def main():
             result = json.loads(target.read_text(encoding='utf-8'))
             if len(result['cases']) != 30 or sum(r['hit_at_k'] is not None for r in result['cases']) != 27:
                 raise RuntimeError('Incomplete evaluation; do not report partial run as complete.')
-            if not all(0 <= len(r['retrieved']) <= 6 and (strategy() != 'basic' or len(r['retrieved']) == 6) for r in result['cases'] if r['hit_at_k'] is not None):
+            if not all(0 <= len(r['retrieved']) <= 6 and (strategy() not in ('basic', 'rerank_fixed') or len(r['retrieved']) == 6) for r in result['cases'] if r['hit_at_k'] is not None):
                 raise RuntimeError('Some answerable queries returned fewer than six excerpts; investigate before comparison.')
             runs.append({'language': language, 'repeat': repeat, 'file': target.name, **result['summary'],
                          'latencies': [r['search_seconds'] for r in result['cases']], 'counts': [r['context_count'] for r in result['cases']]})

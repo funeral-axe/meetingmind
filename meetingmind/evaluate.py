@@ -20,6 +20,11 @@ def main():
     a=p.parse_args()
     settings=Settings.load(); client=OllamaClient(settings)
     cases=json.loads((ROOT/'evaluation/questions.json').read_text(encoding='utf-8'))[:max(1,a.limit)]
+    if strategy() in ('rerank', 'rerank_fixed'):
+        from .reranker import score
+        # Warm cross-encoder once per process; initialization and this dummy pair
+        # are excluded from per-query retrieval latency, just as embedding warm-up.
+        score('warm up', [{'content': 'warm up'}])
     records=[]
     for case in cases:
         q=case['question_'+a.language]; scope=case['project'] if a.project_filter else None
@@ -29,6 +34,7 @@ def main():
                 'hit_at_k':bool(hits) if gold else None,'precision_at_k':hits/settings.top_k if gold else None,
                 'selected_precision':hits/len(retrieved) if gold and retrieved else (0.0 if gold else None),
                 'context_count':len(retrieved),
+                'selected_scores':[{'id':r['id'], 'similarity':float(r['similarity']), **({'rerank_score':float(r['rerank_score'])} if 'rerank_score' in r else {})} for r in rows],
                 'recall_at_k':hits/len(gold) if gold else None}
         if a.answers or a.compare:
             for mode in ([True,False] if a.compare else [True]):

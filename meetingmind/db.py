@@ -55,7 +55,7 @@ def search(settings, vector, *, project=None, department=None, latest=False, top
              FROM meeting_chunks c JOIN meetings m ON c.meeting_id = m.id
              WHERE ''' + ' AND '.join(filters) + ' ORDER BY c.embedding <=> %s::vector, c.id LIMIT %s'
     with connect(settings) as conn:
-        return conn.execute(sql, [literal, *args, literal, max(1, min(12, top_k or settings.top_k))]).fetchall()
+        return conn.execute(sql, [literal, *args, literal, max(1, min(50, top_k if top_k is not None else settings.top_k))]).fetchall()
 
 
 def inventory(settings):

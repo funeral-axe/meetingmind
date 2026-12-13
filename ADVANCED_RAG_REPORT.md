@@ -164,3 +164,30 @@ metric are required before claiming final assignment success.
 - evaluation/advanced/E0-20261212T071319374443Z/
 - evaluation/advanced/E1-20261212T074247783375Z/
 
+## E0-HOME and E1-HOME — replication (2026-12-13)
+
+On HP Pavilion (Core i7-7500U, 2 cores/4 threads, 15.9 GiB RAM, GTX 1050 approximately 4 GiB), the same 36 meetings and 132 chunks were reindexed using the same BGE-M3 model ID; 38 tests passed. Three repeats in each language, 180 retrieval requests per strategy, commit `ce67ad7`.
+
+| Metric | E0-HOME | E1-HOME |
+|---|---:|---:|
+| Selected context precision | 0.2994 | 0.3923 |
+| Evidence recall | 0.9136 | 0.8981 |
+| Fixed precision@6 | 0.2994 | 0.2932 |
+| Hit rate | 1.0000 | 1.0000 |
+| Mean chunks | 6.00 | 4.67 |
+| Median latency (s) | 0.117 | 0.188 |
+| p95 latency (s) | 0.359 | 0.375 |
+
+The relative pooled selected-context precision improvement is approximately 31.03%; recall remains within the proposed 2-point tolerance, and hit rate is unchanged. All pooled quality metrics were stable across repeats. E1 is slower in median retrieval time here; no latency improvement is claimed. Slightly different selected precision across machines despite identical recall and fixed precision suggests boundary sensitivity, but the exact cause is not established. Same development questions, not independent validation.
+
+- [E0-HOME](evaluation/advanced/E0-HOME-20261213T130540519598Z/SUMMARY.md)
+- [E1-HOME](evaluation/advanced/E1-HOME-20261213T130636305585Z/SUMMARY.md)
+
+## E2 — cross-encoder reranking: experiment design (before measurement)
+
+E1 only selects a prefix of the six original candidates and cannot recover evidence outside that set. E2 tests whether a larger dense candidate pool and joint question-document scoring improve evidence coverage and context density. Use 20 dense candidates (or fewer within explicit filters), BAAI/bge-reranker-v2-m3-int8 via FastEmbed 0.9.1 and ONNX Runtime 1.32.0 on CPU, two threads, batch size two. Score query plus excerpt with meeting title, date, project, department and speaker. Sort logits descending, preserve dense order for ties, cap at six, and keep the first four plus near-ties within 0.5 logits of the fourth. If fewer than four are available, keep all. This initial logit margin is an exploratory heuristic, not a probability or a cosine threshold; it is not selected using E2 results. Keep the original dense similarity separately. No gold labels enter retrieval; no silent fallback on invalid scores. No reindexing or generator changes.
+
+The optional `rerank_fixed` strategy returns up to six reranked excerpts without adaptive selection, for an ablation if needed. `basic` and `adaptive` retain their original behavior. Both the application and evaluator use the shared retrieval path. The database explicit candidate limit increases to 50; the default final TOP_K remains six. Benchmark E2 with the same questions, scope, K, and three repeats per language; a fixed dummy cross-encoder pair warms each evaluation process before measured queries. Cold initialization is excluded from latency and must be reported separately if measured. Preserve raw metrics and record any losses. Keep the E1 guardrails and compare against the home E0/E1 results. E2 is an exploratory candidate, not automatically the final strategy.
+
+Installation and a two-document CPU sanity check succeeded: the relevant English Atlas security excerpt scored 1.509801, unrelated weather scored -11.019473. This confirms inference only, not quality on the benchmark. E2 results and held-out validation are pending.
+
